@@ -7,7 +7,7 @@ public abstract class AdminAssistantLayoutComponentBase<TViewModel> : LayoutComp
     where TViewModel : class, IViewModelBase
 {
     private bool _disposed;
-    private void vmOnPropertyChanged(object? sender, EventArgs e) => StateHasChanged();
+    private void vmOnPropertyChanged(object? sender, EventArgs e) => _ = InvokeAsync(StateHasChanged);
 
     [Inject] protected NavigationManager Nav { get; set; } = null!;
     [Inject] protected TViewModel vm { get; set; } = null!;

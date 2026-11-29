@@ -7,7 +7,7 @@ public abstract class AdminAssistantComponentBase<TRuntimeViewModel, TDesignView
     where TDesignViewModel : class, TRuntimeViewModel
 {
     private bool _disposed;
-    private void vmOnPropertyChanged(object? sender, EventArgs e) => StateHasChanged();
+    private void vmOnPropertyChanged(object? sender, EventArgs e) => _ = InvokeAsync(StateHasChanged);
 
     [Inject] protected NavigationManager Nav { get; set; } = null!;
     [Inject] protected IServiceProvider Services { get; set; } = null!;

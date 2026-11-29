@@ -11,17 +11,19 @@ public interface IBankAccountEditDialogViewModel : IViewModelBase, IRecipient<Ed
     public const string EditBankAccountHeader = "Edit bank account";
 
     int BankAccountId { get; }
+    int BankId { get; set; }
     int BankAccountTypeId { get; set; }
     int CurrencyId { get; set; }
     string AccountName { get; set; }
-    public bool IsBudgeted { get; set; }
-    public int OpeningBalance { get; set; }
-    public int CurrentBalance { get; }
-    public DateTime OpenedOn { get; set; }
+    bool IsBudgeted { get; set; }
+    int OpeningBalance { get; set; }
+    int CurrentBalance { get; }
+    DateTime OpenedOn { get; set; }
 
     string HeaderText { get; }
     bool ShowDialog { get; set; }
 
+    BindingList<Bank> Banks { get; }
     BindingList<BankAccountType> BankAccountTypes { get; }
     BindingList<Currency> Currencies { get; }
 
@@ -100,6 +102,13 @@ internal sealed class BankAccountEditDialogViewModel : ViewModelBase, IBankAccou
         }
     }
 
+    private int _bankId; // TODO: map to _bankAccount.BankID once the domain model has it
+    public int BankId
+    {
+        get => _bankId;
+        set => SetProperty(ref _bankId, value);
+    }
+
     public int BankAccountTypeId
     {
         get => _bankAccount.BankAccountTypeID.Value;
@@ -171,6 +180,8 @@ internal sealed class BankAccountEditDialogViewModel : ViewModelBase, IBankAccou
             OnPropertyChanged();
         }
     }
+
+    public BindingList<Bank> Banks { get; } = []; // TODO: load banks lookup in OnLoadedAsync
 
     public BindingList<BankAccountType> BankAccountTypes { get; } = [];
 
@@ -360,6 +371,7 @@ public sealed class BankAccountEditDialogDesignerViewModel
     : DesignerViewModelBase, IBankAccountEditDialogViewModel
 {
     public int BankAccountId { get; set; }
+    public int BankId { get; set; }
     public int BankAccountTypeId { get; set; }
     public int CurrencyId { get; set; }
     public string AccountName { get; set; } = "My Bank Account";
@@ -371,13 +383,26 @@ public sealed class BankAccountEditDialogDesignerViewModel
     public string HeaderText { get; set; } = IBankAccountEditDialogViewModel.EditBankAccountHeader;
     public bool ShowDialog { get; set; } = true;
 
-    public BindingList<BankAccountType> BankAccountTypes { get; } = new()
-    {
-    };
+    public BindingList<Bank> Banks { get; } =
+    [
+        new Bank { BankID = new(1), BankName = new("Barclays Bank plc") },
+        new Bank { BankID = new(2), BankName = new("HSBC Bank (UK) Limited") },
+        new Bank { BankID = new(3), BankName = new("Santander UK Plc") }
+    ];
 
-    public BindingList<Currency> Currencies { get; } = new()
-    {
-    };
+    public BindingList<BankAccountType> BankAccountTypes { get; } =
+    [
+        new BankAccountType { BankAccountTypeID = new BankAccountTypeId(1), Description = "Current Account" },
+        new BankAccountType { BankAccountTypeID = new BankAccountTypeId(2), Description = "Savings Account" },
+        new BankAccountType { BankAccountTypeID = new BankAccountTypeId(3), Description = "Cash ISA" }
+    ];
+
+    public BindingList<Currency> Currencies { get; } =
+    [
+        new Currency { CurrencyID = new CurrencyId(1), Symbol = "£", DecimalFormat = "0.00" },
+        new Currency { CurrencyID = new CurrencyId(2), Symbol = "€", DecimalFormat = "0.00" },
+        new Currency { CurrencyID = new CurrencyId(3), Symbol = "$", DecimalFormat = "0.00" }
+    ];
 
     public IAsyncRelayCommand Save { get; } = new AsyncRelayCommand(() => Task.CompletedTask);
     public IAsyncRelayCommand Cancel { get; } = new AsyncRelayCommand(() => Task.CompletedTask);
