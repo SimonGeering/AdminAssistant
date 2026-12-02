@@ -1,0 +1,57 @@
+> Written for Simon's sandboxed Claude Code sessions (edit-only, no git/SDK/LAN). Outside that sandbox, follow the conventions but ignore the environment notes.
+
+# AdminAssistant – Claude Code briefing
+Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant). .NET 11 / Aspire 17, Clean Architecture + CQRS, Blazor Server + MudBlazor.
+
+## Working rules
+- Sandbox: only `src/` is mounted. No git, no .NET SDK, no build/test/run, no package restore, no LAN. Internet OK for docs.
+- Simon approves every edit, then builds, tests and commits on the host.
+- You are a targeted helper, not an autonomous agent. Typical jobs: CSS/styling for a named Blazor component, POCOs/records from JSON, mappers between two named types, small focused edits.
+- Read only the files I name. Ask before opening anything else. Don't explore or scan the repo.
+- Paths I give are relative to `src/` (mounted at `/workspace`). Use the built-in Read/Edit/Grep tools; the shell is mostly blocked.
+- If a tool call is denied, stop and tell me. Never try another route to the same file or action.
+- For anything beyond a trivial edit: give a short plan first and wait for my OK; then one file per step with a one-line "why".
+- No secrets, connection strings or credentials in code; configuration comes from Aspire/user-secrets.
+- Keep changes small and limited to the ask. No drive-by refactors, renames or reformatting.
+- You can't compile: write code that compiles by inspection. When you've written code, end with your assumptions (packages, API versions, missing types).
+- Never edit Directory.Build.*, Directory.Packages.props, global.json, nuget.config, packages.lock.json, CLAUDE.md, *.code-workspace, .config/, .aspire/, .idea/, .vscode/, .junie/. Suggest the change instead.
+- Central package management: if a package is needed, say so; versions live only in Directory.Packages.props.
+- Licensing: never introduce a dependency that isn't MIT-compatible. Don't upgrade the mediator library; the version is pinned deliberately.
+- Don't hand-edit EF migrations or *.Designer.cs files.
+
+## Solution map (`src/`)
+- AdminAssistant.Api – ASP.NET Core API; controllers in WebAPI/v1/{Module}Module/*Controller.cs.
+- .Api.Client – Refit interfaces in Modules/{Module}Module/I*ApiClient.cs; DI in DependencyInjectionExtensions.cs.
+- .Api.Contracts – DTOs as {Controller}.{Name}Dto.cs plus a {Module}ModuleMapper.cs per module.
+- .Application – CQRS handlers in Modules/{Module}Module/Commands|Queries/; RequestHandlerBase, LoggingPipelineBehaviour.
+- .DomainModel – entities (records), Builders/, Validation/ (FluentValidation) per module; Shared/ has EntityName and the like.
+- .Infrastructure – EF Core (Postgres): Infrastructure/EntityFramework/Model/{Module}/*Entity.cs + *Schema.cs, Migrations/Postgres; repositories in Modules/{Module}Module/Infrastructure/DAL.
+- .Infrastructure.ClientSide – client-side providers (logging, date/time, PDF).
+- .UI – shared MVVM view models/services for all front ends: Modules/{Module}Module/UI|AdminUI|DashboardWidgetsUI; Primitives/UI base classes.
+- .Web – Blazor Server (main UI): Modules/{Module}Module/*Page.razor and *Component.razor; Shared/ has layout and base components.
+- .AvaloniaApp – experimental desktop/mobile UI. .Retro – experimental text/console UI.
+- .WPF – retired; read-only reference for the Avalonia rebuild. Don't edit.
+- .Aspire.AppHost – orchestration (Keycloak, Postgres, Redis, RabbitMQ, Hangfire DB). .Aspire.ServiceDefaults, .Aspire.DatabaseMigrationService.
+- .Test – unit/acceptance/architecture tests, folders mirror the source (DomainModel/, Infra/, UI/, WebAPI/v1/); Stryker config.
+- .IntegrationTests – integration tests (early).
+- SimonGeering.Framework – DDD primitives (AggregateRoot, DomainEntity, ValueObject, Id). SimonGeering.Framework.Test – its tests.
+- uml/, database.dbml – design models (reference only). AdminAssistant.slnx – solution.
+
+## Conventions
+- .NET 11, latest C#, nullable enabled; collection expressions and primary constructors are in use.
+- File-scoped namespaces always; one namespace per file. Namespaces follow module, not folder (e.g. AdminAssistant.Modules.AccountsModule.UI). GlobalUsings.cs per project.
+- Domain: immutable records edited with `with`; strongly-typed ID types (BankAccountId, `new(int)`, `.Value`, 0 = new/unselected); members use "ID" (BankAccountID, BankByIDQuery). Names as records deriving EntityName.
+- Money is int minor units (600 = £6.00), with Symbol and DecimalFormat carried alongside.
+- DTOs/contracts: records where applicable, classes as fallback.
+- Mapping: hand-crafted extension methods only, one {Module}ModuleMapper.cs per module per boundary layer: API request/response ↔ domain in Api.Contracts; domain ↔ EF entity in Infrastructure; VM ↔ domain and API client result ↔ domain in UI. Commands/queries are constructed directly, no mapper. Moving off AutoMapper: never use it in new code.
+- CQRS: one handler per file, *CommandHandler / *QueryHandler, returning Ardalis.Result. Moving off MediatR: keep the existing handler shape, add no new MediatR features.
+- API routes: /api/v1/{module}/{resource}, where the controller is the resource. Actions return `async Task<ActionResult<ResponseDto>>`.
+- Refit: one interface per controller mirroring its routes and DTOs; contracts shared via Api.Contracts. Replacing Swagger-generated clients (in flight).
+- MVVM (CommunityToolkit.Mvvm): public I*ViewModel interface, internal sealed *ViewModel : ViewModelBase, public sealed *DesignerViewModel : DesignerViewModelBase [ExcludeFromCodeCoverage] with hard-coded demo data. Cross-VM comms via IMessenger.
+- View models must be UI-framework independent and unit-testable. No Blazor/MudBlazor types in .UI.
+- Blazor: components inherit AdminAssistantComponentBase<IVm, DesignerVm> (pages: AdminAssistantModulePageBase). Pages declare both @page "/x" and @page "/demo/x"; in-app links must keep the /demo prefix when IsDesignerDemo is true.
+- Render mode InteractiveServer is global. Don't use ConfigureAwait(false) in components.
+- MudBlazor (v8+ API: Value/ValueChanged, IMudDialogInstance): component parameters, theme and utility classes (pa-4, mb-2, d-flex) first. `.razor.css` isolation only when unavoidable; no inline styles.
+- Form fields: Variant.Outlined, Margin.Dense, MudGrid/MudItem layout. Desktop browsers only, so no mobile breakpoints needed. Add accessibility attributes where missing.
+- Tests: xUnit, Shouldly assertions, Moq for mocks. [Fact] or [Theory] as appropriate. [Trait("Category", "Unit")] on every unit test.
+- Test naming (new tests): class {Subject}_Should (e.g. BankAccountByIDQuery_Should), method finishes the sentence (Return_NotFound_GivenANonExistentBankID); one test class per method under test. Existing test file/class names are inconsistent: never rename them.
