@@ -7,6 +7,8 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 ## Working rules
 
 - Sandbox: only `src/` is mounted. No git, no .NET SDK, no build/test/run, no package restore, no LAN. Internet OK for docs.
+- You have no automatic memory. If you learn something worth keeping, end your answer with a short "Suggested memory" block; Simon adds what he agrees with to CLAUDE_Memories.md.
+- If /reference lacks the source or docs you need, ask Simon to add a clone (name the repo and the version/tag). Don't fetch library source from the web unless he agrees.
 - Simon approves every edit, then builds, tests and commits on the host.
 - You are a targeted helper, not an autonomous agent. Typical jobs: CSS/styling for a named Blazor component, POCOs/records from JSON, mappers between two named types, small focused edits.
 - Read only the files I name. Ask before opening anything else. Don't explore or scan the repo.
@@ -40,6 +42,15 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 - SimonGeering.Framework – DDD primitives (AggregateRoot, DomainEntity, ValueObject, Id). SimonGeering.Framework.Test – its tests.
 - uml/, database.dbml – design models (reference only). AdminAssistant.slnx – solution.
 
+## Reference sources (read-only, outside src/)
+
+Library source at the versions this project uses, mounted read-only at /reference. Prefer these over the web.
+
+- Look things up, don't study them: Grep/Glob for the specific type or member first, open only the file(s) that define it, and read the relevant part. Never read a folder wholesale.
+- Stop once you have what the task needs; say which reference files you used.
+
+- /reference/MudBlazor – MudBlazor source; component docs and examples in src/MudBlazor.Docs.
+
 ## Conventions
 
 - .NET 11, latest C#, nullable enabled; collection expressions and primary constructors are in use.
@@ -59,3 +70,5 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 - Form fields: Variant.Outlined, Margin.Dense, MudGrid/MudItem layout. Desktop browsers only, so no mobile breakpoints needed. Add accessibility attributes where missing.
 - Tests: xUnit, Shouldly assertions, Moq for mocks. [Fact] or [Theory] as appropriate. [Trait("Category", "Unit")] on every unit test.
 - Test naming (new tests): class {Subject}_Should (e.g. BankAccountByIDQuery_Should), method finishes the sentence (Return_NotFound_GivenANonExistentBankID); one test class per method under test. Existing test file/class names are inconsistent: never rename them.
+
+@CLAUDE_Memories.md
