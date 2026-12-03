@@ -1,0 +1,27 @@
+/* Column widths sized to the data each column holds; Description takes the remaining space. */
+.txn-grid ::deep col.col-date {
+    width: 7rem;
+}
+
+.txn-grid ::deep col.col-payee {
+    width: 20%;
+}
+
+.txn-grid ::deep col.col-amount {
+    width: 8rem;
+}
+
+/* Shrink-to-fit for the Edit/Delete buttons. */
+.txn-grid ::deep col.col-actions {
+    width: 1%;
+}
+
+/* Alignment and wrapping must be set on the cells; <col> only supports width, background, border and visibility. */
+.txn-grid ::deep .mud-table-cell.amount {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.txn-grid ::deep .mud-table-cell.nowrap {
+    white-space: nowrap;
+}
