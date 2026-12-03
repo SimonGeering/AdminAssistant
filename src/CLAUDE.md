@@ -1,9 +1,11 @@
 > Written for Simon's sandboxed Claude Code sessions (edit-only, no git/SDK/LAN). Outside that sandbox, follow the conventions but ignore the environment notes.
 
 # AdminAssistant – Claude Code briefing
+
 Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant). .NET 11 / Aspire 17, Clean Architecture + CQRS, Blazor Server + MudBlazor.
 
 ## Working rules
+
 - Sandbox: only `src/` is mounted. No git, no .NET SDK, no build/test/run, no package restore, no LAN. Internet OK for docs.
 - Simon approves every edit, then builds, tests and commits on the host.
 - You are a targeted helper, not an autonomous agent. Typical jobs: CSS/styling for a named Blazor component, POCOs/records from JSON, mappers between two named types, small focused edits.
@@ -14,12 +16,13 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 - No secrets, connection strings or credentials in code; configuration comes from Aspire/user-secrets.
 - Keep changes small and limited to the ask. No drive-by refactors, renames or reformatting.
 - You can't compile: write code that compiles by inspection. When you've written code, end with your assumptions (packages, API versions, missing types).
-- Never edit Directory.Build.*, Directory.Packages.props, global.json, nuget.config, packages.lock.json, CLAUDE.md, *.code-workspace, .config/, .aspire/, .idea/, .vscode/, .junie/. Suggest the change instead.
+- Never edit Directory.Build.*, Directory.Packages.props, global.json, nuget.config, packages.lock.json, CLAUDE.md, *.code-workspace, .config/, .aspire/, .idea/, .vscode/, .junie/, *.csproj, *.props, *.targets, *.slnx. Suggest the change instead.
 - Central package management: if a package is needed, say so; versions live only in Directory.Packages.props.
 - Licensing: never introduce a dependency that isn't MIT-compatible. Don't upgrade the mediator library; the version is pinned deliberately.
 - Don't hand-edit EF migrations or *.Designer.cs files.
 
 ## Solution map (`src/`)
+
 - AdminAssistant.Api – ASP.NET Core API; controllers in WebAPI/v1/{Module}Module/*Controller.cs.
 - .Api.Client – Refit interfaces in Modules/{Module}Module/I*ApiClient.cs; DI in DependencyInjectionExtensions.cs.
 - .Api.Contracts – DTOs as {Controller}.{Name}Dto.cs plus a {Module}ModuleMapper.cs per module.
@@ -38,6 +41,7 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 - uml/, database.dbml – design models (reference only). AdminAssistant.slnx – solution.
 
 ## Conventions
+
 - .NET 11, latest C#, nullable enabled; collection expressions and primary constructors are in use.
 - File-scoped namespaces always; one namespace per file. Namespaces follow module, not folder (e.g. AdminAssistant.Modules.AccountsModule.UI). GlobalUsings.cs per project.
 - Domain: immutable records edited with `with`; strongly-typed ID types (BankAccountId, `new(int)`, `.Value`, 0 = new/unselected); members use "ID" (BankAccountID, BankByIDQuery). Names as records deriving EntityName.
