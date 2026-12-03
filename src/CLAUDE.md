@@ -7,6 +7,7 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 ## Working rules
 
 - Sandbox: only `src/` is mounted. No git, no .NET SDK, no build/test/run, no package restore, no LAN. Internet OK for docs.
+- You have no automatic memory. If you learn something worth keeping, end your answer with a short "Suggested memory" block; Simon adds what he agrees with to CLAUDE_Memories.md.
 - Simon approves every edit, then builds, tests and commits on the host.
 - You are a targeted helper, not an autonomous agent. Typical jobs: CSS/styling for a named Blazor component, POCOs/records from JSON, mappers between two named types, small focused edits.
 - Read only the files I name. Ask before opening anything else. Don't explore or scan the repo.
@@ -59,3 +60,5 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 - Form fields: Variant.Outlined, Margin.Dense, MudGrid/MudItem layout. Desktop browsers only, so no mobile breakpoints needed. Add accessibility attributes where missing.
 - Tests: xUnit, Shouldly assertions, Moq for mocks. [Fact] or [Theory] as appropriate. [Trait("Category", "Unit")] on every unit test.
 - Test naming (new tests): class {Subject}_Should (e.g. BankAccountByIDQuery_Should), method finishes the sentence (Return_NotFound_GivenANonExistentBankID); one test class per method under test. Existing test file/class names are inconsistent: never rename them.
+
+@CLAUDE_Memories.md
