@@ -1,7 +1,7 @@
 name: $(BuildID)
 
 pr: # PR builds
-  autoCancel: true
+  autoCancel: 'true'
   branches:
     include:
     - dev
@@ -15,7 +15,7 @@ trigger: none # Disable CI Builds
 
 resources:
 - repo: self
-  clean: true
+  clean: 'true'
 
 stages:
 - stage: PRBuild

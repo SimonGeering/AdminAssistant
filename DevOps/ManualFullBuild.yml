@@ -5,7 +5,7 @@ trigger: none # Disable CI Builds
 
 resources:
 - repo: self
-  clean: true
+  clean: 'true'
 
 stages:
 - stage: ManualFullBuild

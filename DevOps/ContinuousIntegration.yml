@@ -1,7 +1,7 @@
 name: $(BuildID)
 
 trigger: # CI Builds
-  batch: true
+  batch: 'true'
   branches:
     include:
     - dev
@@ -15,7 +15,7 @@ pr: none # Disable PR builds
 
 resources:
 - repo: self
-  clean: true
+  clean: 'true'
 
 stages:
 - stage: PRBuild
