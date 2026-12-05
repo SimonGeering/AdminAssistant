@@ -4,6 +4,78 @@
         { "path": "../models" },
         { "path": "." }   // this is src/
     ],
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": "Aspire: Full stack",
+                "type": "aspire",
+                "request": "launch",
+                "program": "${workspaceFolder:src}/AdminAssistant.Aspire.AppHost/AdminAssistant.Aspire.AppHost.csproj",
+                "dashboardBrowser": "openExternalBrowser"
+            },
+            {
+                "name": "Web: Demo (no Aspire)",
+                "type": "coreclr",
+                "request": "launch",
+                "preLaunchTask": "build-web",
+                "program": "${workspaceFolder:src}/AdminAssistant.Web/bin/Debug/net11.0/AdminAssistant.Web.dll",
+                "cwd": "${workspaceFolder:src}/AdminAssistant.Web",
+                "env": { "ASPNETCORE_ENVIRONMENT": "Development" },
+                "serverReadyAction": {
+                    "action": "openExternally",
+                    "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+                    "uriFormat": "%s/demo/dashboard"
+                }
+            }
+        ]
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "build",
+                "command": "dotnet",
+                "type": "process",
+                "args": ["build", "${workspaceFolder:src}/AdminAssistant.slnx",
+                        "-p:GenerateFullPaths=true", "-consoleLoggerParameters:NoSummary"],
+                "group": { "kind": "build", "isDefault": true },
+                "problemMatcher": "$msCompile"
+            },
+            {
+                "label": "clean",
+                "command": "dotnet",
+                "type": "process",
+                "args": ["clean", "${workspaceFolder:src}/AdminAssistant.slnx",
+                        "-consoleLoggerParameters:NoSummary"],
+                "problemMatcher": "$msCompile"
+            },
+            {
+                "label": "rebuild",
+                "dependsOn": ["clean", "build"],
+                "dependsOrder": "sequence",
+                "group": "build",
+                "problemMatcher": []
+            },
+            {
+                "label": "build-web",
+                "command": "dotnet",
+                "type": "process",
+                "args": ["build", "${workspaceFolder:src}/AdminAssistant.Web/AdminAssistant.Web.csproj",
+                        "-p:GenerateFullPaths=true", "-consoleLoggerParameters:NoSummary"],
+                "problemMatcher": "$msCompile"
+            },
+            {
+                "label": "watch-web",
+                "command": "dotnet",
+                "type": "process",
+                "args": ["watch", "--project",
+                        "${workspaceFolder:src}/AdminAssistant.Web/AdminAssistant.Web.csproj"],
+                "isBackground": true,
+                "problemMatcher": "$msCompile"
+            },
+        ]
+    },
     "settings": {
         "dotnet.defaultSolution": "AdminAssistant.slnx",
         "yaml.schemas": {
