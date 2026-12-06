@@ -70,6 +70,7 @@ Library source at the versions this project uses, mounted read-only at /referenc
 - Look things up, don't study them: grep for the specific type or member first, open only the file(s) that define it, and read the relevant part. Never read a folder wholesale.
 - Stop once you have what the task needs; say which reference files you used.
 
+- /reference/AdminAssistant-ux/ contains UX designs; each .md spec is authoritative and its sketch is supporting
 - /reference/MudBlazor – MudBlazor source; component docs and examples in src/MudBlazor.Docs.
 - /reference/Mediator – martinothamar/Mediator source (pinned version); DI registrations in src/Mediator.SourceGenerator/Implementation/resources/Mediator.sbn-cs, pipeline behaviour registration in src/Mediator.SourceGenerator/Implementation/Models/PipelineBehaviorModel.cs.
 - /reference/MockQueryable – romantitov/MockQueryable source (v11.0.0); Moq extensions such as BuildMockDbSet in src/MockQueryable/MockQueryable.Moq/MoqExtensions.cs.
