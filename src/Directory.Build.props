@@ -21,4 +21,7 @@
         <!--<NoWarn>$(NoWarn);1701;1702;NU1605</NoWarn>-->
         <NoWarn>$(NoWarn);S1133;S1135;S1125;1701;1702;1591;NU1605;CS1591</NoWarn><!--https://github.com/dotnet/aspnetcore/issues/50836-->
     </PropertyGroup>
+    <ItemGroup>
+        <Using Include="System.Diagnostics" />
+    </ItemGroup>
 </Project>
