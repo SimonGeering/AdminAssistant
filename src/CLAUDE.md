@@ -27,6 +27,7 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 - Commits: after each block of work, propose logical, small commits (one concern each). For each, list the files (paths relative to src/) and give the message as plain text for the VS Code commit box: short imperative subject, blank line, body explaining why, blank line, `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Simon stages, builds, tests and commits on the host.
 - When proposing edits to files list the full path where the file name is ambiguous or context of which project it is in helps understanding.
 - The Grep tool is not be available in a session. To check a file's namespace, use Read with a small limit instead.
+- Expression-bodied members: break the line before `=>` and indent the `=>` line one level, e.g. `public Foo()` then `    => Bar();` on the next line.
 
 ## Solution map (`src/`)
 
