@@ -48,6 +48,8 @@ namespace AdminAssistant.Retro.Modules.AccountsModule;
 //</SfDialog>
 
 
+#pragma warning disable CA1812 // Avoid uninstantiated internal classes - WIP: remove when the Retro UI is rebuilt
+#pragma warning disable CA2213 // Disposable fields should be disposed - WIP: remove when the Retro UI is rebuilt
 internal sealed class BankAccountEditDialog : DialogWindowBase<IBankAccountEditDialogViewModel>
 {
 	public TextField usernameText;
@@ -105,3 +107,5 @@ internal sealed class BankAccountEditDialog : DialogWindowBase<IBankAccountEditD
 		Add (usernameLabel, usernameText, passwordLabel, passwordText, btnLogin);
 	}
 }
+#pragma warning restore CA2213
+#pragma warning restore CA1812

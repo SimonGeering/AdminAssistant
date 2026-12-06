@@ -2,6 +2,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AdminAssistant.Api.Controllers;
 
+#pragma warning disable CA1515 // Consider making public types internal - WIP: remove when the Weather sample is deleted
+#pragma warning disable CA1848 // Use the LoggerMessage delegates - WIP: remove when the Weather sample is deleted
+#pragma warning disable CA5394 // Do not use insecure randomness - WIP: remove when the Weather sample is deleted
 [ApiController]
 [Route("api/v1/weather-module/[controller]")]
 [ApiExplorerSettings(GroupName = "Weather Module")]
@@ -27,3 +30,6 @@ public class WeatherForecastController(ILogger<WeatherForecastController> logger
             .ToArray();
     }
 }
+#pragma warning restore CA5394
+#pragma warning restore CA1848
+#pragma warning restore CA1515

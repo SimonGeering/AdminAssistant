@@ -46,6 +46,7 @@ using (var scope = host.Services.CreateScope())
 
     Top = Application.Top;
 
+#pragma warning disable CA2000 // Dispose objects before losing scope - WIP: remove when the Retro UI is rebuilt
     Win = new Window("Admin Assistant")
     {
         X = 0,
@@ -83,6 +84,7 @@ using (var scope = host.Services.CreateScope())
     };
     Win.Add(lblStatus);
     Top.Add(statusBar);
+#pragma warning restore CA2000
 
     Application.Run(Top); // Must explicit call Application.Shutdown method to shutdown.
     Application.Shutdown();
