@@ -411,7 +411,5 @@ public sealed class BankAccountEditDialogDesignerViewModel
     public void OnBankAccountTypeChanged() { }
     public void OnCurrencyChanged() { }
 
-    public Task OnLoadedAsync() => Task.CompletedTask;
-
     public void Receive(EditBankAccountMessage message) { }
 }
