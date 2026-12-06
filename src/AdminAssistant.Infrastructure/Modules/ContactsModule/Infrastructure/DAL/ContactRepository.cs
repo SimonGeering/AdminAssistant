@@ -21,7 +21,7 @@ internal sealed class ContactRepository(
         return data?.ToContact();
     }
 
-    public async Task<List<Contact>> GetListAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<Contact>> GetListAsync(CancellationToken cancellationToken)
     {
         var data = await DbContext.Contacts.ToListAsync(cancellationToken).ConfigureAwait(false);
         return data.ToContactList();
@@ -42,7 +42,7 @@ internal sealed class ContactRepository(
         }
         else
         {
-            entity.Audit = await DbContext.AuditTrail.SingleAsync(x => x.AuditID == entity.AuditID, cancellationToken);
+            entity.Audit = await DbContext.AuditTrail.SingleAsync(x => x.AuditID == entity.AuditID, cancellationToken).ConfigureAwait(false);
             entity.Audit.UpdatedBy = UserContextProvider.GetCurrentUser().SignOn;
             entity.Audit.UpdatedOn = DateTimeProvider.UtcNow;
 

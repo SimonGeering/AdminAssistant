@@ -27,7 +27,7 @@ public sealed class ReminderController_Get
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<ReminderQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<Reminder>>.Success(documents)));
+                    .ReturnsAsync(Result<IEnumerable<Reminder>>.Success(documents));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<ReminderController>();
@@ -40,7 +40,7 @@ public sealed class ReminderController_Get
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<ReminderResponseDto>>();
 
 #pragma warning disable S125 // Sections of code should not be commented out

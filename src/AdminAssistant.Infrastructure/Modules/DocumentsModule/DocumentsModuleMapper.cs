@@ -11,7 +11,7 @@ public static class DocumentsModuleMapper
             FileName = entity.FileName,
         };
 
-    public static List<Document> ToDocumentList(this List<DocumentEntity> entities)
+    public static IReadOnlyList<Document> ToDocumentList(this IEnumerable<DocumentEntity> entities)
         => entities.Select(ToDocument).ToList();
 
     public static DocumentEntity ToDocumentEntity(this Document domainObject)

@@ -27,7 +27,7 @@ public sealed class MailMessageController_GetMailMessages
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<MailMessageQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<MailMessage>>.Success(documents)));
+                    .ReturnsAsync(Result<IEnumerable<MailMessage>>.Success(documents));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<MailMessageController>();
@@ -40,7 +40,7 @@ public sealed class MailMessageController_GetMailMessages
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<MailMessageResponseDto>>();
 
         #pragma warning disable S125 // Sections of code should not be commented out

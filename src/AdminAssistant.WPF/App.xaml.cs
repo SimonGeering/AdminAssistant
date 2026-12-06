@@ -1,7 +1,6 @@
 using System.Windows;
 using AdminAssistant.DomainModel.Shared;
 using AdminAssistant.WPF.Modules.AccountsModule;
-using Ardalis.GuardClauses;
 using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -27,7 +26,7 @@ public partial class App : Application
             .ConfigureServices((hostContext, services) =>
             {
                 var configSettings = hostContext.Configuration.GetSection(nameof(ConfigurationSettings)).Get<ConfigurationSettings>();
-                Guard.Against.Null(configSettings, nameof(configSettings), "Failed to load configuration settings");
+                ArgumentNullException.ThrowIfNull(configSettings, nameof(configSettings), "Failed to load configuration settings");
 
                 services.AddAdminAssistantWebAPIClient(configSettings);
                 services.AddValidatorsFromAssemblyContaining<Infra.DAL.IDatabasePersistable>();

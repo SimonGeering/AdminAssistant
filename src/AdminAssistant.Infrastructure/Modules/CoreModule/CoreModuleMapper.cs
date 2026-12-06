@@ -4,7 +4,7 @@ namespace AdminAssistant.Modules.CoreModule;
 
 public static class CoreModuleMapper
 {
-    public static List<CurrencyEntity> ToCurrencyEntityList(this List<Currency> domainObjects)
+    public static IReadOnlyList<CurrencyEntity> ToCurrencyEntityList(this IEnumerable<Currency> domainObjects)
         => domainObjects.Select(ToCurrencyEntity).ToList();
 
     public static CurrencyEntity ToCurrencyEntity(this Currency domainObject)
@@ -23,6 +23,6 @@ public static class CoreModuleMapper
             DecimalFormat = entity.DecimalFormat
         };
 
-    public static List<Currency> ToCurrencyList(this List<CurrencyEntity> entities)
+    public static IReadOnlyList<Currency> ToCurrencyList(this IEnumerable<CurrencyEntity> entities)
         => entities.Select(ToCurrency).ToList();
 }

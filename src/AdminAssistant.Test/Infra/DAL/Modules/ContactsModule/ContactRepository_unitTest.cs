@@ -26,7 +26,7 @@ public sealed class ContactRepository_unitTest
 
         var mockDbContext = new Mock<IApplicationDbContext>();
         mockDbContext.Setup(x => x.Contacts)
-            .Returns(contactList.ToContactEntityList().BuildMockDbSet().Object);
+            .Returns(contactList.ToContactEntityList().ToList().BuildMockDbSet().Object);
 
         var services = new ServiceCollection();
         services.AddTransient(_ => new Mock<IDateTimeProvider>().Object);
@@ -55,7 +55,7 @@ public sealed class ContactRepository_unitTest
 
         var mockDbContext = new Mock<IApplicationDbContext>();
         mockDbContext.Setup(x => x.Contacts)
-            .Returns(contactList.ToContactEntityList().BuildMockDbSet().Object);
+            .Returns(contactList.ToContactEntityList().ToList().BuildMockDbSet().Object);
 
         var services = new ServiceCollection();
         services.AddTransient(_ => new Mock<IDateTimeProvider>().Object);
@@ -81,7 +81,7 @@ public sealed class ContactRepository_unitTest
                 Factory.Contact.WithTestData(20).Build()
             };
 
-        var mockContacts = contactList.ToContactEntityList().BuildMockDbSet();
+        var mockContacts = contactList.ToContactEntityList().ToList().BuildMockDbSet();
         mockContacts.Setup(x => x.Add(It.IsAny<ContactEntity>()));
 
         var mockDbContext = new Mock<IApplicationDbContext>();

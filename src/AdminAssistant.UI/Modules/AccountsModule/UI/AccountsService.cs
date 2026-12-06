@@ -4,7 +4,7 @@ namespace AdminAssistant.Modules.AccountsModule.UI;
 
 public interface IAccountsService
 {
-    Task<List<BankAccountType>> LoadBankAccountTypesLookupDataAsync();
+    Task<IReadOnlyList<BankAccountType>> LoadBankAccountTypesLookupDataAsync();
     Task<BankAccount> CreateBankAccountAsync(BankAccount model);
     Task<BankAccount> UpdateBankAccountAsync(BankAccount model);
     Task<IEnumerable<string>> ParseBankAccountStatementAsync(byte[] fileContent);
@@ -16,7 +16,7 @@ internal sealed class AccountsService(
     ILoggingProvider log)
     : ServiceBase(log), IAccountsService
 {
-    public async Task<List<BankAccountType>> LoadBankAccountTypesLookupDataAsync()
+    public async Task<IReadOnlyList<BankAccountType>> LoadBankAccountTypesLookupDataAsync()
     {
         Log.Start();
 

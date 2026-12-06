@@ -4,13 +4,13 @@ namespace AdminAssistant.Modules.CoreModule.UI;
 
 public interface ICoreService
 {
-    Task<List<Currency>> GetCurrencyListAsync();
+    Task<IReadOnlyList<Currency>> GetCurrencyListAsync();
 }
 
 internal sealed class CoreService(ICurrencyApiClient currencyApiClient, ILoggingProvider log)
     : ServiceBase(log), ICoreService
 {
-    public async Task<List<Currency>> GetCurrencyListAsync()
+    public async Task<IReadOnlyList<Currency>> GetCurrencyListAsync()
     {
         Log.Start();
 

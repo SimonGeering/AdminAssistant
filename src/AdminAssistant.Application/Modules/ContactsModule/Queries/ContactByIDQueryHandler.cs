@@ -2,8 +2,6 @@ using AdminAssistant.Modules.ContactsModule.Infrastructure.DAL;
 
 namespace AdminAssistant.Modules.ContactsModule.Queries;
 
-public sealed record ContactQuery : IRequest<Result<IEnumerable<Contact>>>;
-
 public sealed record ContactByIDQuery(int ContactId) : IRequest<Result<Contact>>;
 
 internal sealed class ContactByIDQueryHandler(ILoggingProvider loggingProvider, IContactRepository contactRepository)

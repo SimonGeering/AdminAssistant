@@ -2,16 +2,95 @@
     "folders": [
         { "path": "../DevOps" },
         { "path": "../models" },
+        { "path": "../ux" },
         { "path": "." }   // this is src/
     ],
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": "Aspire: Full stack",
+                "type": "aspire",
+                "request": "launch",
+                "program": "${workspaceFolder:src}/AdminAssistant.Aspire.AppHost/AdminAssistant.Aspire.AppHost.csproj",
+                "dashboardBrowser": "openExternalBrowser"
+            },
+            {
+                "name": "Web: Demo (no Aspire)",
+                "type": "coreclr",
+                "request": "launch",
+                "preLaunchTask": "build-web",
+                "program": "${workspaceFolder:src}/AdminAssistant.Web/bin/Debug/net11.0/AdminAssistant.Web.dll",
+                "cwd": "${workspaceFolder:src}/AdminAssistant.Web",
+                "env": { "ASPNETCORE_ENVIRONMENT": "Development" },
+                "serverReadyAction": {
+                    "action": "openExternally",
+                    "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+                    "uriFormat": "%s/demo/dashboard"
+                }
+            }
+        ]
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "ux: sync to Claude reference",
+                "type": "shell",
+                "command": "rsync -a --delete \"${workspaceFolder:ux}/\" \"$HOME/Source/GitHub/Reference/AdminAssistant-ux/\"",
+                "problemMatcher": []
+            },
+            {
+                "label": "build",
+                "command": "dotnet",
+                "type": "process",
+                "args": ["build", "${workspaceFolder:src}/AdminAssistant.slnx",
+                        "-p:GenerateFullPaths=true", "-consoleLoggerParameters:NoSummary"],
+                "group": { "kind": "build", "isDefault": true },
+                "problemMatcher": "$msCompile"
+            },
+            {
+                "label": "clean",
+                "command": "dotnet",
+                "type": "process",
+                "args": ["clean", "${workspaceFolder:src}/AdminAssistant.slnx",
+                        "-consoleLoggerParameters:NoSummary"],
+                "problemMatcher": "$msCompile"
+            },
+            {
+                "label": "rebuild",
+                "dependsOn": ["clean", "build"],
+                "dependsOrder": "sequence",
+                "group": "build",
+                "problemMatcher": []
+            },
+            {
+                "label": "build-web",
+                "command": "dotnet",
+                "type": "process",
+                "args": ["build", "${workspaceFolder:src}/AdminAssistant.Web/AdminAssistant.Web.csproj",
+                        "-p:GenerateFullPaths=true", "-consoleLoggerParameters:NoSummary"],
+                "problemMatcher": "$msCompile"
+            },
+            {
+                "label": "watch-web",
+                "command": "dotnet",
+                "type": "process",
+                "args": ["watch", "--project",
+                        "${workspaceFolder:src}/AdminAssistant.Web/AdminAssistant.Web.csproj"],
+                "isBackground": true,
+                "problemMatcher": "$msCompile"
+            },
+        ]
+    },
     "settings": {
         "dotnet.defaultSolution": "AdminAssistant.slnx",
-        "omnisharp.loggingLevel": "warning",
-        "omnisharp.enableEditorConfigSupport": true,
-        "omnisharp.enableRoslynAnalyzers": true,
-        "files.associations": {
-            "*/DevOps/.yml": "azure-pipelines"
+        "yaml.schemas": {
+            "https://raw.githubusercontent.com/microsoft/azure-pipelines-vscode/master/service-schema.json": [
+                "**/DevOps/**/*.yml"
+            ]
         },
+
         "files.exclude": {
             "**/docs/_site/": true,
             "**/docs/.jekyll-cache/": true,
@@ -57,6 +136,7 @@
             "contentfiles",
             "CQRS",
             "dbml",
+            "Dialog",
             "Emoji",
             "finalizer",
             "geering",
@@ -64,6 +144,7 @@
             "incase",
             "IntelliCode",
             "markdownlint",
+            "Math",
             "MediatR",
             "Newtonsoft",
             "Npgsql",
@@ -133,7 +214,6 @@
         "workbench.colorCustomizations": {
             "gitlens.trailingLineForegroundColor": "#bbbaba"
         },
-        "dotnet-test-explorer.testProjectPath": "**/*Test.csproj",
         "coverage-gutters.showGutterCoverage": true,
         "coverage-gutters.showLineCoverage": false,
         "trailing-spaces.syntaxIgnore": [
@@ -148,10 +228,10 @@
     },
     "extensions": {
         "recommendations": [
+            "pomdtr.excalidraw-editor", // Excalidraw Editor
+            "microsoft-aspire.aspire-vscode", // Aspire for VS Code
             "ms-dotnettools.csdevkit", // .NET Dev Kit
             "ms-dotnettools.csharp", // C# for Visual Studio Code
-            "ms-dotnettools.blazorwasm-companion", // Blazor WebAssembly Debugging Extension
-            "ms-mssql.mssql", // SQL Server (mssql)
             "streetsidesoftware.code-spell-checker", // Code Spell Checker
             "ryanluker.vscode-coverage-gutters", // Coverage Gutters
             "editorconfig.editorconfig", // EditorConfig for VS Code
@@ -163,24 +243,26 @@
             "shardulm94.trailing-spaces", // Trailing Spaces
             "pflannery.vscode-versionlens", // Version Lens
             "vscode-icons-team.vscode-icons", // vscode-icons
-            "ms-azuretools.vscode-docker", // Docker Extension
+            "ms-azuretools.vscode-containers", // Container Tools
             "likec4.likec4-vscode", // C4 DSL Extension (for C4 model diagrams)
-            "ms-ossdata.vscode-postgresql", // PostgreSQL Extension
-            "redhat.vscode-xml" // XML Language Support and formatter
+            "ms-ossdata.vscode-pgsql", // PostgreSQL Extension
+            "redhat.vscode-xml", // XML Language Support and formatter
+            "redhat.vscode-yaml", // YAML Language Support and formatter
+            "sonarsource.sonarlint-vscode" // SonarLint
         ],
         "unwantedRecommendations": [
             "systemticks.c4-dsl-extension",
             "ms-python.python",
+            "ms-ossdata.vscode-postgresql", // old PostgreSQL Extension
             "ms-dotnettools.vscodeintellicode-csharp",
-            "visualstudioexptteam.intellicode-api-usage-examples", // Depricated - IntelliCode API Usage Examples
-            "visualstudioexptteam.vscodeintellicode", // Depricated - IntelliCode
-            "visualstudioexptteam.vscodeintellicode-completions", // Depricated - IntelliCode Completions
-            "ms-azuretools.vscode-docker",
+            "visualstudioexptteam.intellicode-api-usage-examples", // Deprecated - IntelliCode API Usage Examples
+            "visualstudioexptteam.vscodeintellicode", // Deprecated - IntelliCode
+            "visualstudioexptteam.vscodeintellicode-completions", // Deprecated - IntelliCode Completions
+            "ms-azuretools.vscode-docker", // Older Docker Extension
             "ms-vscode.azurecli",
             "spmeesseman.vscode-taskexplorer",
             "hbenl.vscode-test-explorer",
             "formulahendry.dotnet-test-explorer",
-            "ms-azuretools.vscode-docker",
             "ms-kubernetes-tools.vscode-kubernetes-tools",
             "googlecloudtools.cloudcode",
             "github.vscode-pull-request-github",

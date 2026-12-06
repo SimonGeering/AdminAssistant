@@ -51,7 +51,7 @@ internal sealed class CurrencyRepository(
         return data?.ToCurrency();
     }
 
-    public async Task<List<Currency>> GetListAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<Currency>> GetListAsync(CancellationToken cancellationToken)
     {
         var data = await DbContext.Currencies.ToListAsync(cancellationToken).ConfigureAwait(false);
         return data.ToCurrencyList();

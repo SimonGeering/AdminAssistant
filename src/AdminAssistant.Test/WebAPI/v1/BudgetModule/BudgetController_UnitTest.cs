@@ -27,7 +27,7 @@ public sealed class BudgetController_UnitTest_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BudgetQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<Budget>>.Success(budgets)));
+                    .ReturnsAsync(Result<IEnumerable<Budget>>.Success(budgets));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<BudgetController>();
@@ -40,7 +40,7 @@ public sealed class BudgetController_UnitTest_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<BudgetResponseDto>>();
 
         #pragma warning disable S125 // Sections of code should not be commented out

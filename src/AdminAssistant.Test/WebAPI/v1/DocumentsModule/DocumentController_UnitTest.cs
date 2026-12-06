@@ -27,7 +27,7 @@ public sealed class DocumentController_UnitTest_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<DocumentQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<Document>>.Success(documents)));
+                    .ReturnsAsync(Result<IEnumerable<Document>>.Success(documents));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<AdminAssistant.WebAPI.v1.DocumentsModule.DocumentController>();
@@ -40,7 +40,7 @@ public sealed class DocumentController_UnitTest_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<DocumentResponseDto>>();
 
         #pragma warning disable S125 // Sections of code should not be commented out

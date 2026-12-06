@@ -25,7 +25,7 @@ public sealed class CurrencyRepository_GetListAsync
 
         var mockDbContext = new Mock<IApplicationDbContext>();
         mockDbContext.Setup(x => x.Currencies)
-            .Returns(currencyList.ToCurrencyEntityList().BuildMockDbSet().Object);
+            .Returns(currencyList.ToCurrencyEntityList().ToList().BuildMockDbSet().Object);
 
         var services = new ServiceCollection();
         services.AddTransient(_ => new Mock<IDateTimeProvider>().Object);
@@ -57,7 +57,7 @@ public class CurrencyRepository_GetAsync
 
         var mockDbContext = new Mock<IApplicationDbContext>();
         mockDbContext.Setup(x => x.Currencies)
-            .Returns(currencyList.ToCurrencyEntityList().BuildMockDbSet().Object);
+            .Returns(currencyList.ToCurrencyEntityList().ToList().BuildMockDbSet().Object);
 
         var services = new ServiceCollection();
         services.AddTransient(_ => new Mock<IDateTimeProvider>().Object);

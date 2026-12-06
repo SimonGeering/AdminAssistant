@@ -22,7 +22,7 @@ public sealed class BankQuery_Should
 
         var mockBankRepository = new Mock<IBankRepository>();
         mockBankRepository.Setup(x => x.GetListAsync(It.IsAny<CancellationToken>()))
-            .Returns(Task.FromResult(bankList));
+            .ReturnsAsync(bankList);
 
         services.AddTransient((sp) => mockBankRepository.Object);
 

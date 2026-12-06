@@ -4,6 +4,7 @@
 
 @inherits AdminAssistantComponentBase<IBankAccountTransactionListViewModel, BankAccountTransactionListDesignerViewModel>
 
+<div class="txn-grid">
 <MudTable Items="@_transactions" FixedHeader="true" FixedFooter="true" Bordered="true" Dense="true" HorizontalScrollbar="true">
     <ToolBarContent>
         <MudText Typo="Typo.h6">Barclays Current Account</MudText>
@@ -11,31 +12,31 @@
         <MudTextField @bind-Value="_searchString" Placeholder="Search" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
     </ToolBarContent>
     <ColGroup>
-        <col style="width: auto;" />
-        <col style="width: auto;" />
-        <col style="width: max-content;" />
-        <col style="width: auto;" />
-        <col style="width: auto;" />
-        <col style="width: auto;" />
+        <col class="col-date" />
+        <col class="col-payee" />
         <col />
+        <col class="col-amount" />
+        <col class="col-amount" />
+        <col class="col-amount" />
+        <col class="col-actions" />
     </ColGroup>
     <HeaderContent>
-        <MudTh>Date</MudTh>
+        <MudTh Class="nowrap">Date</MudTh>
         <MudTh>Payee</MudTh>
         <MudTh>Description</MudTh>
-        <MudTh>Credit</MudTh>
-        <MudTh>Debit</MudTh>
-        <MudTh>Balance</MudTh>
+        <MudTh Class="amount">Credit</MudTh>
+        <MudTh Class="amount">Debit</MudTh>
+        <MudTh Class="amount">Balance</MudTh>
         <MudTh>&nbsp;</MudTh>
     </HeaderContent>
     <RowTemplate>
-        <MudTd DataLabel="Date">@context.TransactionDate.ToShortDateString()</MudTd>
+        <MudTd DataLabel="Date" Class="nowrap">@context.TransactionDate.ToShortDateString()</MudTd>
         <MudTd DataLabel="Payee">@context.PayeeName</MudTd>
         <MudTd DataLabel="Description">@context.Description</MudTd>
-        <MudTd DataLabel="Credit">@context.Credit</MudTd>
-        <MudTd DataLabel="Debit">@context.Debit</MudTd>
-        <MudTd DataLabel="Balance">@context.Balance</MudTd>
-        <MudTd>
+        <MudTd DataLabel="Credit" Class="amount">@context.Credit</MudTd>
+        <MudTd DataLabel="Debit" Class="amount">@context.Debit</MudTd>
+        <MudTd DataLabel="Balance" Class="amount">@context.Balance</MudTd>
+        <MudTd Class="nowrap">
             <MudStack Row="true">
                 <MudButton Size="Size.Small" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.Edit" Color="Color.Info">Edit</MudButton>
                 <MudButton Size="Size.Small" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.Delete" Color="Color.Error">Delete</MudButton>
@@ -49,6 +50,7 @@
         </MudStack>
     </FooterContent>
 </MudTable>
+</div>
 
 @code {
     private string _searchString = string.Empty;

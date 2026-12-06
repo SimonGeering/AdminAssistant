@@ -1,4 +1,6 @@
 @using AdminAssistant.Modules.AdminModule.UI
+@using AdminAssistant.Web.Modules.AccountsModule.AdminWidgets
+@using AdminAssistant.Web.Modules.CoreModule.AdminWidgets
 @page "/admin"
 @page "/demo/admin"
 @inherits AdminAssistantModulePageBase<IAdminViewModel, AdminDesignerViewModel>
@@ -7,7 +9,7 @@
 <MudText class="mb-2" Typo="Typo.h6">@vm.HeaderText</MudText>
 <MudText class="mb-2" Typo="Typo.subtitle1">@vm.SubHeaderText</MudText>
 
-<MudTabs PanelClass="pa-4" Position="Position.Left" Outlined="true" Rounded="true" Border="true">
+<MudTabs TabPanelsClass="pa-4" Position="Position.Left" Outlined="true" Rounded="true" Border="true">
     <MudTabPanel Text="Tools">
         <MudStack>
             <MudLink Href="/healthchecks-ui#/healthchecks" Target="_blank">Health Check UI</MudLink>
@@ -18,9 +20,9 @@
         </MudStack>
     </MudTabPanel>
     <MudTabPanel Text="Banks">
-        <AdminAssistant.Blazor.Client.Modules.AccountsModule.Admin.BankListComponent />
+        <BankListAdminWidget />
     </MudTabPanel>
     <MudTabPanel Text="Currency">
-        <AdminAssistant.Blazor.Client.Modules.CoreModule.Admin.CurrencyListComponent />
+        <CurrencyListAdminWidget />
     </MudTabPanel>
 </MudTabs>

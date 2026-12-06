@@ -28,7 +28,7 @@ public sealed class AssetController_GetAssets
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<AssetQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<Asset>>.Success(documents)));
+                    .ReturnsAsync(Result<IEnumerable<Asset>>.Success(documents));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<AssetController>();
@@ -41,7 +41,7 @@ public sealed class AssetController_GetAssets
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<AssetResponseDto>>();
 
         //var value = ((IEnumerable<CurrencyResponseDto>)result.Value).ToArray();

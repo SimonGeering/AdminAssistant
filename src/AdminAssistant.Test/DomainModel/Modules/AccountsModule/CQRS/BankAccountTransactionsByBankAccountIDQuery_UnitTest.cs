@@ -28,7 +28,7 @@ public sealed class BankAccountTransactionsByBankAccountIDQuery_Should
         var bankAccountID = 9;
         var mockBankAccountTransactionRepository = new Mock<IBankAccountTransactionRepository>();
         mockBankAccountTransactionRepository.Setup(x => x.GetListAsync(bankAccountID, It.IsAny<CancellationToken>()))
-            .Returns(Task.FromResult(bankAccountTransactionList));
+            .ReturnsAsync(bankAccountTransactionList);
 
         services.AddTransient((sp) => mockBankAccountTransactionRepository.Object);
         var query = new BankAccountTransactionsByBankAccountIDQuery(bankAccountID);

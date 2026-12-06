@@ -1,5 +1,3 @@
-using System.Diagnostics;
-
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -12,7 +10,7 @@ using AdminAssistant.Infrastructure.EntityFramework.Model;
 
 namespace AdminAssistant.DatabaseMigrationService;
 
-public class Worker(
+internal sealed class Worker(
     IServiceProvider serviceProvider,
     IHostApplicationLifetime hostApplicationLifetime) : BackgroundService
 {

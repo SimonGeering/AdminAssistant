@@ -1,6 +1,6 @@
 <Project>
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <Product>Admin Assistant</Product>
         <RootNamespace>AdminAssistant</RootNamespace>
         <Nullable>enable</Nullable>
@@ -17,8 +17,10 @@
         <Optimize>true</Optimize> <!-- Forces release‑grade IL: blocks debug‑build backdoors -->
         <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild> <!-- Ensures consistent CI behaviour across machines -->
         <ProduceReferenceAssembly>true</ProduceReferenceAssembly> <!-- Stable reference assemblies: improves signing + SBOM accuracy -->
-        <!--<TreatWarningsAsErrors>true</TreatWarningsAsErrors>-->
-        <!--<NoWarn>$(NoWarn);1701;1702;NU1605</NoWarn>-->
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
         <NoWarn>$(NoWarn);S1133;S1135;S1125;1701;1702;1591;NU1605;CS1591</NoWarn><!--https://github.com/dotnet/aspnetcore/issues/50836-->
     </PropertyGroup>
+    <ItemGroup>
+        <Using Include="System.Diagnostics" />
+    </ItemGroup>
 </Project>

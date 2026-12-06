@@ -20,7 +20,7 @@ internal sealed class BankAccountTypeRepository(
         return data?.ToBankAccountType();
     }
 
-    public async Task<List<BankAccountType>> GetListAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<BankAccountType>> GetListAsync(CancellationToken cancellationToken)
     {
         var data = await DbContext.BankAccountTypes.ToListAsync(cancellationToken).ConfigureAwait(false);
         return data.ToBankAccountTypeList();

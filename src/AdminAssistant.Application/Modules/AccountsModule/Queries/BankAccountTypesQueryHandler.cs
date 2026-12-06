@@ -13,7 +13,7 @@ internal sealed class BankAccountTypesQueryHandler(
     {
         var result = await bankAccountTypeRepository.GetListAsync(cancellationToken).ConfigureAwait(false);
 
-        Trace.Assert(result.Count > 0, "BankAccountType list was not populated.");
+        Debug.Assert(result.Count > 0);
 
         return Result<IEnumerable<BankAccountType>>.Success(result);
     }

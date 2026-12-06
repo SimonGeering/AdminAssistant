@@ -5,7 +5,7 @@ using AdminAssistant.AvaloniaApp.ViewModels;
 
 namespace AdminAssistant.AvaloniaApp;
 
-public class ViewLocator : IDataTemplate
+internal sealed class ViewLocator : IDataTemplate
 {
     public Control? Build(object? param)
     {
@@ -24,7 +24,5 @@ public class ViewLocator : IDataTemplate
     }
 
     public bool Match(object? data)
-    {
-        return data is ViewModelBase;
-    }
+        => data is ViewModelBase;
 }

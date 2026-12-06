@@ -1,7 +1,7 @@
 name: $(BuildID)
 
 pr: # PR builds
-  autoCancel: true
+  autoCancel: 'true'
   branches:
     include:
     - dev
@@ -15,7 +15,7 @@ trigger: none # Disable CI Builds
 
 resources:
 - repo: self
-  clean: true
+  clean: 'true'
 
 stages:
 - stage: PRBuild
@@ -54,7 +54,7 @@ stages:
       displayName: 'Ensure CI uses correct sdk Version'
       inputs:
         packageType: 'sdk'
-        version: '10.0.404'
+        version: '11.0.100'
         includePreviewVersions: false
     #
     # Clear NuGet cache ...

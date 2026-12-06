@@ -4,8 +4,8 @@ public interface IAppService
 {
     ModeSelectionItem GetDefaultMode();
     ModuleSelectionItem GetDefaultModule();
-    List<ModeSelectionItem> GetModes();
-    List<ModuleSelectionItem> GetModules();
+    IReadOnlyList<ModeSelectionItem> GetModes();
+    IReadOnlyList<ModuleSelectionItem> GetModules();
 }
 
 internal sealed class AppService(FontAwesomeVersion fontAwesomeVersion) : IAppService
@@ -15,28 +15,30 @@ internal sealed class AppService(FontAwesomeVersion fontAwesomeVersion) : IAppSe
 
     public ModeSelectionItem GetDefaultMode() => GetModeItem(DefaultMode);
 
-    public List<ModeSelectionItem> GetModes() => new()
-    {
-        GetModeItem(Mode.Company),
-        GetModeItem(Mode.Personal),
-    };
+    public IReadOnlyList<ModeSelectionItem> GetModes()
+        =>
+        [
+            GetModeItem(Mode.Company),
+            GetModeItem(Mode.Personal),
+        ];
 
-    public List<ModuleSelectionItem> GetModules() => new()
-    {
-        GetModuleItem(Module.Dashboard),
-        GetModuleItem(Module.Mail),
-        GetModuleItem(Module.Calendar),
-        GetModuleItem(Module.Contacts),
-        GetModuleItem(Module.Tasks),
-        GetModuleItem(Module.Notes),
-        GetModuleItem(Module.Accounts),
-        GetModuleItem(Module.AssetRegister),
-        GetModuleItem(Module.Billing),
-        GetModuleItem(Module.Budget),
-        GetModuleItem(Module.Documents),
-        GetModuleItem(Module.Reports),
-        GetModuleItem(Module.Admin)
-    };
+    public IReadOnlyList<ModuleSelectionItem> GetModules()
+        =>
+        [
+            GetModuleItem(Module.Dashboard),
+            GetModuleItem(Module.Mail),
+            GetModuleItem(Module.Calendar),
+            GetModuleItem(Module.Contacts),
+            GetModuleItem(Module.Tasks),
+            GetModuleItem(Module.Notes),
+            GetModuleItem(Module.Accounts),
+            GetModuleItem(Module.AssetRegister),
+            GetModuleItem(Module.Billing),
+            GetModuleItem(Module.Budget),
+            GetModuleItem(Module.Documents),
+            GetModuleItem(Module.Reports),
+            GetModuleItem(Module.Admin)
+        ];
 
     public ModuleSelectionItem GetDefaultModule() => GetModuleItem(DefaultModule);
 

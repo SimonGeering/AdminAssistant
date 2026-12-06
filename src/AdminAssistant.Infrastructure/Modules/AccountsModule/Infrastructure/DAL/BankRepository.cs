@@ -21,7 +21,7 @@ internal sealed class BankRepository(
         return data?.ToBank();
     }
 
-    public async Task<List<Bank>> GetListAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<Bank>> GetListAsync(CancellationToken cancellationToken)
     {
         var data = await DbContext.Banks.ToListAsync(cancellationToken).ConfigureAwait(false);
         return data.ToBankList();

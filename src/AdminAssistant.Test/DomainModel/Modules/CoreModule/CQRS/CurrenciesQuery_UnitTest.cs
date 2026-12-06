@@ -26,7 +26,7 @@ public sealed class CurrenciesQuery_Should
 
         var mockRepository = new Mock<ICurrencyRepository>();
         mockRepository.Setup(x => x.GetListAsync(It.IsAny<CancellationToken>()))
-            .Returns(Task.FromResult(currencyList));
+            .ReturnsAsync(currencyList);
 
         services.AddTransient((sp) => mockRepository.Object);
 

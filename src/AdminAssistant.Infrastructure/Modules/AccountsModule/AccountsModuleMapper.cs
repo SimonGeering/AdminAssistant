@@ -5,7 +5,7 @@ namespace AdminAssistant.Modules.AccountsModule;
 
 public static class AccountsModuleMapper
 {
-    public static List<BankAccountTransaction> ToBankAccountTransactionList(this List<BankAccountTransactionEntity> entities)
+    public static IReadOnlyList<BankAccountTransaction> ToBankAccountTransactionList(this IEnumerable<BankAccountTransactionEntity> entities)
         => entities.Select(ToBankAccountTransaction).ToList();
 
     public static BankAccountTransaction ToBankAccountTransaction(this BankAccountTransactionEntity entity)
@@ -39,7 +39,7 @@ public static class AccountsModuleMapper
             IsBudgeted = domainObject.IsBudgeted,
         };
 
-    public static List<BankAccountEntity> ToBankAccountEntityList(this List<BankAccount> domainObjects)
+    public static IReadOnlyList<BankAccountEntity> ToBankAccountEntityList(this IEnumerable<BankAccount> domainObjects)
         => domainObjects.Select(ToBankAccountEntity).ToList();
 
     public static BankAccount ToBankAccount(this BankAccountEntity entity)
@@ -56,10 +56,10 @@ public static class AccountsModuleMapper
             OpenedOn = entity.OpenedOn,
         };
 
-    public static List<BankAccount> ToBankAccountList(this List<BankAccountEntity> entities)
+    public static IReadOnlyList<BankAccount> ToBankAccountList(this IEnumerable<BankAccountEntity> entities)
         => entities.Select(ToBankAccount).ToList();
 
-    public static List<BankAccountTypeEntity> ToBankAccountTypeEntityList(this List<BankAccountType> domainObjects)
+    public static IReadOnlyList<BankAccountTypeEntity> ToBankAccountTypeEntityList(this IEnumerable<BankAccountType> domainObjects)
         => domainObjects.Select(ToBankAccountTypeEntity).ToList();
 
     public static BankAccountTypeEntity ToBankAccountTypeEntity(this BankAccountType domainObject)
@@ -76,7 +76,7 @@ public static class AccountsModuleMapper
             Description = entity.Description,
         };
 
-    public static List<BankAccountType> ToBankAccountTypeList(this List<BankAccountTypeEntity> entities)
+    public static IReadOnlyList<BankAccountType> ToBankAccountTypeList(this IEnumerable<BankAccountTypeEntity> entities)
         => entities.Select(ToBankAccountType).ToList();
 
     public static Bank ToBank(this BankEntity entity)
@@ -86,7 +86,7 @@ public static class AccountsModuleMapper
             BankName = new BankName(entity.BankName),
         };
 
-    public static List<Bank> ToBankList(this List<BankEntity> entities)
+    public static IReadOnlyList<Bank> ToBankList(this IEnumerable<BankEntity> entities)
         => entities.Select(ToBank).ToList();
 
     public static BankEntity ToBankEntity(this Bank domainObject)

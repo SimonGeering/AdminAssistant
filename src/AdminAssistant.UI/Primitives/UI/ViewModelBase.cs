@@ -9,7 +9,6 @@ public interface IViewModelBase : INotifyPropertyChanged
     bool IsDesignerDemo { get; }
     Task OnInitializedAsync();
     bool IsBusy { get; }
-    event EventHandler<bool> IsBusyChanged;
 
     IAsyncRelayCommand Loaded { get; }
 }
@@ -22,20 +21,11 @@ internal abstract class ViewModelBase : ObservableObject, IViewModelBase
 
     protected ILoggingProvider Log { get; }
 
-    private bool _isBusy;
-    public virtual bool IsBusy
+    public bool IsBusy
     {
-        get => _isBusy;
-        protected set
-        {
-            SetProperty(ref _isBusy, value);
-            OnIsBusyChanged(_isBusy);
-        }
+        get;
+        protected set => SetProperty(ref field, value);
     }
-
-    public event EventHandler<bool> IsBusyChanged = null!;
-
-    protected void OnIsBusyChanged(bool isBusy) => IsBusyChanged?.Invoke(this, isBusy);
 
 
     public IAsyncRelayCommand Loaded { get; }
@@ -53,6 +43,5 @@ public abstract class DesignerViewModelBase : ObservableObject, IViewModelBase
     public bool IsDesignerDemo { get; } = true;
     public Task OnInitializedAsync() => Task.CompletedTask;
     public bool IsBusy { get; }
-    public event EventHandler<bool>? IsBusyChanged;
     public IAsyncRelayCommand Loaded { get; } = null!;
 }

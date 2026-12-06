@@ -27,7 +27,7 @@ public sealed class BankAccountTypeController_BankAccountTypeGet_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankAccountTypesQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<BankAccountType>>.Success(bankAccountTypes)));
+                    .ReturnsAsync(Result<IEnumerable<BankAccountType>>.Success(bankAccountTypes));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<BankAccountTypeController>();
@@ -40,11 +40,11 @@ public sealed class BankAccountTypeController_BankAccountTypeGet_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<BankAccountTypeResponseDto>>();
 
         result.Value.ShouldNotBeNull();
-        var value = ((IEnumerable<BankAccountTypeResponseDto>)result.Value!).ToArray();
+        var value = ((IEnumerable<BankAccountTypeResponseDto>)result.Value).ToArray();
         value.Length.ShouldBe(bankAccountTypes.Count);
 
         var expected = bankAccountTypes.ToArray();

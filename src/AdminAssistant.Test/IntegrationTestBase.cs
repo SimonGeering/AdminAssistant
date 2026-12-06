@@ -1,3 +1,4 @@
+#pragma warning disable S125 // Sections of code should not be commented out - WIP: remove when this test is reinstated or moved to AdminAssistant.IntegrationTests
 // #if DEBUG // quick and dirty fix for #85 category filtering breaking CI Unit Test run.
 // using System.Reflection;
 // using AdminAssistant.Shared;
@@ -7,7 +8,6 @@
 // using AdminAssistant.Infrastructure.EntityFramework.Model.Core;
 // using AdminAssistant.Infrastructure.Providers;
 // using AdminAssistant.UI.Shared.WebAPIClient.v1;
-// using Ardalis.GuardClauses;
 // using Microsoft.AspNetCore.Hosting;
 // using Microsoft.AspNetCore.TestHost;
 // using Microsoft.Extensions.Configuration;
@@ -114,7 +114,7 @@
 //         // Register the WebAPIClient using the test httpClient ...
 //         services.AddTransient<IAdminAssistantWebAPIClient>((sp) =>
 //         {
-//             Guard.Against.Null(_httpClient.BaseAddress);
+//             ArgumentNullException.ThrowIfNull(_httpClient.BaseAddress);
 //             return new AdminAssistantWebAPIClient(_httpClient) { BaseUrl = _httpClient.BaseAddress.ToString() };
 //         });
 //     };
@@ -227,3 +227,4 @@
 //     #endregion // IDisposable
 // }
 // #endif // quick and dirty fix for #85 category filtering breaking CI Unit Test run.
+#pragma warning restore S125

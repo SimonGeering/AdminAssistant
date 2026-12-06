@@ -24,7 +24,7 @@ public sealed class CurrencyController_Put_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyUpdateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.Success(currency)));
+                    .ReturnsAsync(Result<Currency>.Success(currency));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -40,11 +40,11 @@ public sealed class CurrencyController_Put_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldNotBeNull();
         result.Value.ShouldBeAssignableTo<CurrencyResponseDto>();
 
-        var value = (CurrencyResponseDto)result.Value!;
+        var value = (CurrencyResponseDto)result.Value;
         value.CurrencyID.ShouldBe(currency.CurrencyID.Value);
         value.Symbol.ShouldBe(currency.Symbol);
         value.DecimalFormat.ShouldBe(currency.DecimalFormat);
@@ -62,7 +62,7 @@ public sealed class CurrencyController_Put_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyUpdateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.NotFound()));
+                    .ReturnsAsync(Result<Currency>.NotFound());
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -94,7 +94,7 @@ public sealed class CurrencyController_Put_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyUpdateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.Invalid(validationErrors)));
+                    .ReturnsAsync(Result<Currency>.Invalid(validationErrors));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -109,9 +109,9 @@ public sealed class CurrencyController_Put_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<UnprocessableEntityObjectResult>();
 
-        var result = (UnprocessableEntityObjectResult)response.Result!;
+        var result = (UnprocessableEntityObjectResult)response.Result;
         result.Value.ShouldNotBeNull();
-        var errors = (SerializableError)result.Value!;
+        var errors = (SerializableError)result.Value;
 
         foreach (var expectedErrorDetails in validationErrors)
         {
@@ -135,7 +135,7 @@ public sealed class CurrencyController_CurrencyPost_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyCreateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.Success(currency)));
+                    .ReturnsAsync(Result<Currency>.Success(currency));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -155,11 +155,11 @@ public sealed class CurrencyController_CurrencyPost_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<CreatedAtRouteResult>();
 
-        var result = (CreatedAtRouteResult)response.Result!;
+        var result = (CreatedAtRouteResult)response.Result;
         result.Value.ShouldNotBeNull();
         result.Value.ShouldBeAssignableTo<CurrencyResponseDto>();
 
-        var value = (CurrencyResponseDto)result.Value!;
+        var value = (CurrencyResponseDto)result.Value;
         value.CurrencyID.ShouldBe(currency.CurrencyID.Value);
         value.Symbol.ShouldBe(currency.Symbol);
         value.DecimalFormat.ShouldBe(currency.DecimalFormat);
@@ -182,7 +182,7 @@ public sealed class CurrencyController_CurrencyPost_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyCreateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.Invalid(validationErrors)));
+                    .ReturnsAsync(Result<Currency>.Invalid(validationErrors));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -202,10 +202,10 @@ public sealed class CurrencyController_CurrencyPost_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<UnprocessableEntityObjectResult>();
 
-        var result = (UnprocessableEntityObjectResult)response.Result!;
+        var result = (UnprocessableEntityObjectResult)response.Result;
 
         result.Value.ShouldNotBeNull();
-        var errors = (SerializableError)result.Value!;
+        var errors = (SerializableError)result.Value;
 
         foreach (var expectedErrorDetails in validationErrors)
         {
@@ -229,7 +229,7 @@ public sealed class CurrencyController_CurrencyGetById_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyByIDQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.Success(currency)));
+                    .ReturnsAsync(Result<Currency>.Success(currency));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -242,11 +242,11 @@ public sealed class CurrencyController_CurrencyGetById_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldNotBeNull();
         result.Value.ShouldBeAssignableTo<CurrencyResponseDto>();
 
-        var value = (CurrencyResponseDto)result.Value!;
+        var value = (CurrencyResponseDto)result.Value;
         value.CurrencyID.ShouldBe(currency.CurrencyID.Value);
         value.Symbol.ShouldBe(currency.Symbol);
         value.DecimalFormat.ShouldBe(currency.DecimalFormat);
@@ -262,7 +262,7 @@ public sealed class CurrencyController_CurrencyGetById_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyByIDQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.NotFound()));
+                    .ReturnsAsync(Result<Currency>.NotFound());
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -294,7 +294,7 @@ public sealed class CurrencyController_GetCurrency_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrenciesQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<Currency>>.Success(currencies)));
+                    .ReturnsAsync(Result<IEnumerable<Currency>>.Success(currencies));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -307,11 +307,11 @@ public sealed class CurrencyController_GetCurrency_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<CurrencyResponseDto>>();
 
         result.Value.ShouldNotBeNull();
-        var value = ((IEnumerable<CurrencyResponseDto>)result.Value!).ToArray();
+        var value = ((IEnumerable<CurrencyResponseDto>)result.Value).ToArray();
         value.Length.ShouldBe(currencies.Count);
 
         var expected = currencies.ToArray();

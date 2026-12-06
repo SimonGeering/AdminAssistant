@@ -2,6 +2,6 @@
 
 namespace AdminAssistant.AvaloniaApp.ViewModels;
 
-public class ViewModelBase : ObservableObject
+internal abstract class ViewModelBase : ObservableObject
 {
 }

@@ -27,7 +27,7 @@ public sealed class GetTaskLists
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<TaskListQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<TaskList>>.Success(taskLists)));
+                    .ReturnsAsync(Result<IEnumerable<TaskList>>.Success(taskLists));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<TaskListController>();
@@ -40,7 +40,7 @@ public sealed class GetTaskLists
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<TaskListResponseDto>>();
 
         #pragma warning disable S125 // Sections of code should not be commented out

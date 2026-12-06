@@ -1,4 +1,3 @@
-using Ardalis.GuardClauses;
 using FluentValidation;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.OpenApi;
@@ -21,7 +20,7 @@ builder.Services.AddControllers(opts =>
     opts.ReturnHttpNotAcceptable = true; // Force client to only request media types based on the above limits.
 });
 builder.Services.AddResponseCompression(opts
-    => opts.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(new[] { "application/octet-stream" }));
+    => opts.MimeTypes = ResponseCompressionDefaults.MimeTypes.Append("application/octet-stream"));
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -37,7 +36,7 @@ builder.Services.AddSwaggerGen(c =>
     c.TagActionsBy(api =>
     {
         // Group by Group name from the ApiExplorerSettings attribute ...
-        Guard.Against.Null(api.GroupName, nameof(api.GroupName)); // Should be covered by DocInclusionPredicate.
+        ArgumentNullException.ThrowIfNull(api.GroupName); // Should be covered by DocInclusionPredicate.
         return new string[] { api.GroupName };
     });
     c.SwaggerDoc(WebAPIVersion, new OpenApiInfo { Title = WebAPITitle, Version = WebAPIVersion }); // Add OpenAPI/Swagger middleware
@@ -85,4 +84,4 @@ app.MapControllers();
 
 app.MapDefaultEndpoints();
 
-await app.RunAsync();
+await app.RunAsync().ConfigureAwait(false);

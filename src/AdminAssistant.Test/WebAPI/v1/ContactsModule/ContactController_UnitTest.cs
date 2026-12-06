@@ -27,7 +27,7 @@ public sealed class ContactController_GetContacts
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<ContactQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<Contact>>.Success(contacts)));
+                    .ReturnsAsync(Result<IEnumerable<Contact>>.Success(contacts));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<ContactController>();
@@ -40,7 +40,7 @@ public sealed class ContactController_GetContacts
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<ContactResponseDto>>();
 
         #pragma warning disable S125 // Sections of code should not be commented out

@@ -16,7 +16,7 @@ internal sealed class BankAccountRepository(
     IUserContextProvider userContextProvider)
     : RepositoryBase(dbContext, dateTimeProvider, userContextProvider), IBankAccountRepository
 {
-    public async Task<List<BankAccountTransaction>> GetBankAccountTransactionListAsync(BankAccountId bankAccountID, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<BankAccountTransaction>> GetBankAccountTransactionListAsync(BankAccountId bankAccountID, CancellationToken cancellationToken)
     {
         var source = await DbContext.BankAccountTransactions.Where(x => x.BankAccountID == bankAccountID.Value).ToListAsync(cancellationToken).ConfigureAwait(false);
         return source.ToBankAccountTransactionList();
@@ -37,7 +37,7 @@ internal sealed class BankAccountRepository(
         }
         else
         {
-            entity.Audit = await DbContext.AuditTrail.SingleAsync(x => x.AuditID == entity.AuditID, cancellationToken);
+            entity.Audit = await DbContext.AuditTrail.SingleAsync(x => x.AuditID == entity.AuditID, cancellationToken).ConfigureAwait(false);
             entity.Audit.UpdatedBy = UserContextProvider.GetCurrentUser().SignOn;
             entity.Audit.UpdatedOn = DateTimeProvider.UtcNow;
 
@@ -67,7 +67,7 @@ internal sealed class BankAccountRepository(
         return data?.ToBankAccount();
     }
 
-    public async Task<List<BankAccount>> GetListAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<BankAccount>> GetListAsync(CancellationToken cancellationToken)
     {
         var data = await DbContext.BankAccounts.ToListAsync(cancellationToken).ConfigureAwait(false);
         return data.ToBankAccountList();

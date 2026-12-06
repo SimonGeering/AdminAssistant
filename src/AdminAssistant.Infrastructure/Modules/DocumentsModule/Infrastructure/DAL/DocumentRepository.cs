@@ -21,7 +21,7 @@ internal sealed class DocumentRepository(
         return data?.ToDocument();
     }
 
-    public async Task<List<Document>> GetListAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<Document>> GetListAsync(CancellationToken cancellationToken)
     {
         var data = await DbContext.Documents.ToListAsync(cancellationToken).ConfigureAwait(false);
         return data.ToDocumentList();

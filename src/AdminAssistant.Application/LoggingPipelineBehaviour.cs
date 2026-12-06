@@ -1,4 +1,3 @@
-using Ardalis.GuardClauses;
 using Microsoft.Extensions.Logging;
 
 namespace AdminAssistant.Application;
@@ -12,16 +11,20 @@ internal sealed class LoggingPipelineBehaviour<TRequest, TResponse>(ILoggingProv
 {
     public async ValueTask<TResponse> Handle(TRequest message, MessageHandlerDelegate<TRequest, TResponse> next, CancellationToken cancellationToken)
     {
-        Guard.Against.Null(message);
+        if (message is null)
+            throw new ArgumentNullException(nameof(message));
 
         //Request
         var requestName = typeof(TRequest).Name;
 
-        loggingProvider.LogInformation("{RequestName} Handling Started", requestName);
+        LoggingPipelineBehaviourLog.HandlingStarted(loggingProvider, requestName);
 
-        foreach (var prop in message.GetType().GetProperties())
+        if (loggingProvider.IsEnabled(LogLevel.Debug))
         {
-            loggingProvider.LogDebug("{Property} : {@Value}", prop.Name, prop.GetValue(message, null));
+            foreach (var prop in message.GetType().GetProperties())
+            {
+                LoggingPipelineBehaviourLog.RequestProperty(loggingProvider, prop.Name, prop.GetValue(message, null));
+            }
         }
 
         var response = await next(message, cancellationToken).ConfigureAwait(false);
@@ -29,24 +32,49 @@ internal sealed class LoggingPipelineBehaviour<TRequest, TResponse>(ILoggingProv
         //Response
         if (response is not IResult result)
         {
-            loggingProvider.LogInformation("{RequestName} Handling Completed", requestName);
+            LoggingPipelineBehaviourLog.HandlingCompleted(loggingProvider, requestName);
             return response;
         }
 
         var status = LogResultDetails(requestName, result);
 
-        loggingProvider.LogInformation("{RequestName} Handling Completed - {Status}", requestName, status);
+        LoggingPipelineBehaviourLog.HandlingCompletedWithStatus(loggingProvider, requestName, status);
         return response;
     }
 
     private string LogResultDetails(string requestName, IResult result)
     {
-        if (result.Errors.Any())
-            loggingProvider.LogDebug("{RequestName} Handling - {ErrorCount} Errors:", requestName, result.Errors.Count());
+        if (loggingProvider.IsEnabled(LogLevel.Debug))
+        {
+            if (result.Errors.Any())
+                LoggingPipelineBehaviourLog.HandlingErrors(loggingProvider, requestName, result.Errors.Count());
 
-        if (result.ValidationErrors.Any())
-            loggingProvider.LogDebug("{RequestName} Handling - {ValidationErrorCount} Validation Errors:", requestName, result.ValidationErrors.Count());
+            if (result.ValidationErrors.Any())
+                LoggingPipelineBehaviourLog.HandlingValidationErrors(loggingProvider, requestName, result.ValidationErrors.Count());
+        }
 
         return result.Status.ToString();
     }
+}
+
+/// <summary>Source-generated log messages for <see cref="LoggingPipelineBehaviour{TRequest, TResponse}"/> (CA1848).</summary>
+internal static partial class LoggingPipelineBehaviourLog
+{
+    [LoggerMessage(EventId = 1, Level = LogLevel.Information, Message = "{RequestName} Handling Started")]
+    internal static partial void HandlingStarted(ILogger logger, string requestName);
+
+    [LoggerMessage(EventId = 2, Level = LogLevel.Debug, Message = "{Property} : {@Value}")]
+    internal static partial void RequestProperty(ILogger logger, string property, object? value);
+
+    [LoggerMessage(EventId = 3, Level = LogLevel.Information, Message = "{RequestName} Handling Completed")]
+    internal static partial void HandlingCompleted(ILogger logger, string requestName);
+
+    [LoggerMessage(EventId = 4, Level = LogLevel.Information, Message = "{RequestName} Handling Completed - {Status}")]
+    internal static partial void HandlingCompletedWithStatus(ILogger logger, string requestName, string status);
+
+    [LoggerMessage(EventId = 5, Level = LogLevel.Debug, Message = "{RequestName} Handling - {ErrorCount} Errors:")]
+    internal static partial void HandlingErrors(ILogger logger, string requestName, int errorCount);
+
+    [LoggerMessage(EventId = 6, Level = LogLevel.Debug, Message = "{RequestName} Handling - {ValidationErrorCount} Validation Errors:")]
+    internal static partial void HandlingValidationErrors(ILogger logger, string requestName, int validationErrorCount);
 }

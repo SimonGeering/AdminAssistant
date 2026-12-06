@@ -2,62 +2,90 @@
 @inherits AdminAssistantComponentBase<IBankAccountEditDialogViewModel, BankAccountEditDialogDesignerViewModel>
 
 <MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">@vm.HeaderText</MudText>
+    </TitleContent>
     <DialogContent>
-        <div class="d-flex flex-column py-1">
-            <p>Dialog content</p>
-        </div>
+                <MudGrid Spacing="2">
+            <MudItem xs="12">
+                <MudTextField T="string" @bind-Value="vm.AccountName" Label="Account name" Immediate="true"
+                              Variant="Variant.Outlined" Margin="Margin.Dense"
+                              Error="@HasAccountNameError" ErrorText="@vm.AccountNameValidationMessage" />
+            </MudItem>
+
+            <MudItem xs="6">
+                <MudSelect T="int?" Label="Bank" Placeholder="Please select" Required="true" RequiredError="Choose a bank"
+                           Value="@ToNullable(vm.BankId)" ValueChanged="@(v => vm.BankId = v ?? 0)"
+                           Variant="Variant.Outlined" Margin="Margin.Dense">
+                    @foreach (var bank in vm.Banks)
+                    {
+                        <MudSelectItem T="int?" Value="@((int?)bank.BankID.Value)">@bank.BankName</MudSelectItem>
+                    }
+                </MudSelect>
+            </MudItem>
+            <MudItem xs="6">
+                <MudSelect T="int?" Label="Account type" Placeholder="Please select" Required="true" RequiredError="Choose an account type"
+                           Value="@ToNullable(vm.BankAccountTypeId)" ValueChanged="@(v => vm.BankAccountTypeId = v ?? 0)"
+                           Variant="Variant.Outlined" Margin="Margin.Dense">
+                    @foreach (var type in vm.BankAccountTypes)
+                    {
+                        <MudSelectItem T="int?" Value="@((int?)type.BankAccountTypeID.Value)">@type.Description</MudSelectItem>
+                    }
+                </MudSelect>
+            </MudItem>
+
+            <MudItem xs="4">
+                <MudDatePicker Label="Opened on" Date="@vm.OpenedOn" DateChanged="@(d => vm.OpenedOn = d ?? vm.OpenedOn)"
+                               DateFormat="dd-MMM-yyyy" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            </MudItem>
+            <MudItem xs="2">
+                <MudSelect T="int?" Label="Currency" Placeholder="–" Required="true" RequiredError="Choose a currency"
+                           Value="@ToNullable(vm.CurrencyId)" ValueChanged="@(v => vm.CurrencyId = v ?? 0)"
+                           Variant="Variant.Outlined" Margin="Margin.Dense">
+                    @foreach (var currency in vm.Currencies)
+                    {
+                        <MudSelectItem T="int?" Value="@((int?)currency.CurrencyID.Value)">@currency.Symbol</MudSelectItem>
+                    }
+                </MudSelect>
+            </MudItem>
+            <MudItem xs="3">
+                <MudNumericField T="decimal" Label="Opening balance" Format="N2" HideSpinButtons="true"
+                                 Value="@(vm.OpeningBalance / 100m)"
+                                 ValueChanged="@(v => vm.OpeningBalance = (int)Math.Round(v * 100))"
+                                 Adornment="Adornment.Start" AdornmentText="@CurrencySymbol"
+                                 Variant="Variant.Outlined" Margin="Margin.Dense" />
+            </MudItem>
+            <MudItem xs="3" Class="d-flex align-center">
+                <MudCheckBox T="bool" @bind-Value="vm.IsBudgeted" Label="On budget" Color="Color.Primary" />
+            </MudItem>
+        </MudGrid>
     </DialogContent>
     <DialogActions>
-        <MudButton Color="Color.Primary" OnClick="Close">Ok</MudButton>
+        <MudButton OnClick="DiscardAsync" Disabled="@vm.IsBusy" StartIcon="@Icons.Material.Filled.Delete">Discard</MudButton>
+        <MudButton OnClick="SaveAsync" Disabled="@vm.IsBusy" StartIcon="@Icons.Material.Filled.Save"
+                   Color="Color.Primary" Variant="Variant.Filled">Save</MudButton>
     </DialogActions>
 </MudDialog>
 
 @code {
+    private static int? ToNullable(int id) => id == 0 ? null : id;
+
     [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = default!;
 
-    void Close() => MudDialog.Close(DialogResult.Ok(true));
-}
-@*
-<SfDialog @bind-Visible="@this.vm.ShowDialog" Width="500px" IsModal="true" ShowCloseIcon="true">
-    <DialogTemplates>
-        <Header><div id="Accounts_BankAccountEditDialog_Title">@this.vm.HeaderText</div></Header>
-        <Content>
-            <SfSpinner @ref="this.SfSpinner" Target="#loadingTarget" Label="Loading...." Type="SpinnerType.Fabric" />
-            <div id="loadingTarget" class="bank-account-edit-dialog">
-                <div class="cl-row1">
-                    <label>Account name</label>
-                    <div class="account-name">
-                        <SfTextBox Value="@this.vm.AccountName" ValueChanged="@((value) => this.vm.OnAccountNameChanged(value))" Placeholder="@this.vm.AccountNameValidationMessage" CssClass="@this.vm.AccountNameValidationClass"></SfTextBox>
-                    </div>
-                    <SfCheckBox @bind-Checked="@this.vm.IsBudgeted" Label="On budget"></SfCheckBox>
-                </div>
+    private bool HasAccountNameError => !string.IsNullOrEmpty(vm.AccountNameValidationMessage);
 
-                <div class="cl-row2">
-                    <label>Account Type</label>
-                    <div class="cl-account-type">
-                        <SfDropDownList @bind-Value="@this.vm.BankAccountTypeID" OnChange="@(_ => this.vm.OnBankAccountTypeChanged())" TValue="int" TItem="BankAccountType" PopupHeight="230px" Placeholder="Account Type" DataSource="@this.vm.BankAccountTypes">
-                            <DropDownListFieldSettings Text="Description" Value="BankAccountTypeID" />
-                        </SfDropDownList>
-                    </div>
-                    <label>Opened On</label>
-                    <div class="cl-opened-on">
-                        <SfDatePicker @bind-Value="@this.vm.OpenedOn" TValue="DateTime" Format="dd-MMM-yyyy" Placeholder="Opened on" />
-                    </div>
-                </div>
-                <div class="cl-row3">
-                    <label>Currency</label>
-                    <SfDropDownList @bind-Value="@this.vm.CurrencyID" OnChange="@(_ => this.vm.OnCurrencyChanged())" TValue="int" TItem="Currency" PopupHeight="230px" Placeholder="Currency" DataSource="@this.vm.Currencies">
-                        <DropDownListFieldSettings Text="Symbol" Value="CurrencyID" />
-                    </SfDropDownList>
-                    <div class="cl-label">Opening balance</div>
-                        <div class="ui-inputgroup"><span class="ui-inputgroup-addon">$</span><input pInputText type="number" class="cl-opening-balance" [(ngModel)]="NewAccount.Balance"></div>
-                </div>
-            </div>
-        </Content>
-    </DialogTemplates>
-    <DialogAnimationSettings Effect="@DialogEffect.Zoom" Duration=400 />
-    <DialogButtons>
-        <DialogButton OnClick="@(_ => this.vm.Cancel.ExecuteAsync(null))" Disabled="@(!this.vm.Cancel.CanExecute(null))" Content="Discard" IconCss="fa fa-lg fa-trash-o" />
-        <DialogButton OnClick="@(_ => this.vm.Save.ExecuteAsync(null))" Disabled="@(!this.vm.Save.CanExecute(null))" Content="Save" IconCss="fa fa-lg fa-floppy-o" IsPrimary="true" />
-    </DialogButtons>
-</SfDialog>*@
+    private string CurrencySymbol =>
+        vm.Currencies.FirstOrDefault(c => c.CurrencyID.Value == vm.CurrencyId)?.Symbol ?? string.Empty;
+
+    private async Task SaveAsync()
+    {
+        await vm.Save.ExecuteAsync(null);
+        MudDialog.Close(DialogResult.Ok(true));
+    }
+
+    private async Task DiscardAsync()
+    {
+        await vm.Cancel.ExecuteAsync(null);
+        MudDialog.Cancel();
+    }
+}

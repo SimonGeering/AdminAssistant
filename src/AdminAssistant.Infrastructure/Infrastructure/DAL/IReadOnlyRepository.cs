@@ -5,5 +5,5 @@ public interface IReadOnlyRepository<TDomainModel, TId>
     where TId : Id
 {
     Task<TDomainModel?> GetAsync(TId id, CancellationToken cancellationToken);
-    Task<List<TDomainModel>> GetListAsync(CancellationToken cancellationToken);
+    Task<IReadOnlyList<TDomainModel>> GetListAsync(CancellationToken cancellationToken);
 }

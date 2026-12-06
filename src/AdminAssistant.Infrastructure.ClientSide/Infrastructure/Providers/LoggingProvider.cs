@@ -105,24 +105,34 @@ public abstract class LoggingProvider : ILoggingProvider
     public IDisposable? BeginScope<TState>(TState state) where TState : notnull => _logger.BeginScope(state);
     public IDisposable? BeginScope(string messageFormat, params object[] args) => _logger.BeginScope(messageFormat, args);
 
-    public void Start([CallerMemberName] string memberName = "", [CallerFilePath] string sourceFilePath = "", [CallerLineNumber] int sourceLineNumber = 0) => _logger.LogDebug("Start {MemberName}", memberName);
-    public void Start(string message = "", [CallerMemberName] string memberName = "", [CallerFilePath] string sourceFilePath = "", [CallerLineNumber] int sourceLineNumber = 0, params object[] args) => _logger.LogDebug("Start {MemberName}", memberName);
+    public void Start([CallerMemberName] string memberName = "", [CallerFilePath] string sourceFilePath = "", [CallerLineNumber] int sourceLineNumber = 0) => LoggingProviderLog.Start(_logger, memberName);
+    public void Start(string message = "", [CallerMemberName] string memberName = "", [CallerFilePath] string sourceFilePath = "", [CallerLineNumber] int sourceLineNumber = 0, params object[] args) => LoggingProviderLog.Start(_logger, memberName);
 
-    public void Finish([CallerMemberName] string memberName = "", [CallerFilePath] string sourceFilePath = "", [CallerLineNumber] int sourceLineNumber = 0) => _logger.LogDebug("Finish {MemberName}", memberName);
-    public void Finish(string message = "", [CallerMemberName] string memberName = "", [CallerFilePath] string sourceFilePath = "", [CallerLineNumber] int sourceLineNumber = 0, params object[] args) => _logger.LogDebug("Finish {MemberName}", memberName);
+    public void Finish([CallerMemberName] string memberName = "", [CallerFilePath] string sourceFilePath = "", [CallerLineNumber] int sourceLineNumber = 0) => LoggingProviderLog.Finish(_logger, memberName);
+    public void Finish(string message = "", [CallerMemberName] string memberName = "", [CallerFilePath] string sourceFilePath = "", [CallerLineNumber] int sourceLineNumber = 0, params object[] args) => LoggingProviderLog.Finish(_logger, memberName);
 
     public TResult Finish<TResult>(TResult result, string message = "", [CallerMemberName] string memberName = "", [CallerFilePath] string sourceFilePath = "", [CallerLineNumber] int sourceLineNumber = 0, params object[] args)
     {
-        _logger.LogDebug("Finish {MemberName}", memberName);
+        LoggingProviderLog.Finish(_logger, memberName);
         return result;
     }
     public TResult Finish<TResult>(TResult result, [CallerMemberName] string memberName = "", [CallerFilePath] string sourceFilePath = "", [CallerLineNumber] int sourceLineNumber = 0)
     {
-        _logger.LogDebug("Finish {MemberName}", memberName);
+        LoggingProviderLog.Finish(_logger, memberName);
         return result;
     }
 
 #pragma warning restore CA2254 // Template should be a static expression
 
     public bool IsEnabled(LogLevel logLevel) => _logger.IsEnabled(logLevel);
+}
+
+/// <summary>Source-generated log messages for <see cref="LoggingProvider"/> (CA1848).</summary>
+internal static partial class LoggingProviderLog
+{
+    [LoggerMessage(EventId = 1, Level = LogLevel.Debug, Message = "Start {MemberName}")]
+    internal static partial void Start(ILogger logger, string memberName);
+
+    [LoggerMessage(EventId = 2, Level = LogLevel.Debug, Message = "Finish {MemberName}")]
+    internal static partial void Finish(ILogger logger, string memberName);
 }
