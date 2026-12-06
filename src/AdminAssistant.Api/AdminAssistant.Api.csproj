@@ -45,12 +45,6 @@
         <Reference Include="Swashbuckle.AspNetCore.Annotations">
             <HintPath>$(NuGetPackageRoot)swashbuckle.aspnetcore.annotations/10.0.0/lib/netstandard2.0/Swashbuckle.AspNetCore.Annotations.dll</HintPath>
         </Reference>
-    </ItemGroup>    
-    
-    <ItemGroup>
-      <Reference Include="Ardalis.GuardClauses">
-        <HintPath>..\..\..\..\..\..\.nuget\packages\ardalis.guardclauses\5.0.0\lib\net8.0\Ardalis.GuardClauses.dll</HintPath>
-      </Reference>
-    </ItemGroup>
+    </ItemGroup>   
 
 </Project>

@@ -1,4 +1,3 @@
-using Ardalis.GuardClauses;
 using FluentValidation;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.OpenApi;
@@ -37,7 +36,7 @@ builder.Services.AddSwaggerGen(c =>
     c.TagActionsBy(api =>
     {
         // Group by Group name from the ApiExplorerSettings attribute ...
-        Guard.Against.Null(api.GroupName, nameof(api.GroupName)); // Should be covered by DocInclusionPredicate.
+        ArgumentNullException.ThrowIfNull(api.GroupName); // Should be covered by DocInclusionPredicate.
         return new string[] { api.GroupName };
     });
     c.SwaggerDoc(WebAPIVersion, new OpenApiInfo { Title = WebAPITitle, Version = WebAPIVersion }); // Add OpenAPI/Swagger middleware
