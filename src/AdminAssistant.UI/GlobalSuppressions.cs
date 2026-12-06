@@ -5,6 +5,8 @@
 
 using System.Diagnostics.CodeAnalysis;
 
+[assembly: SuppressMessage("Reliability", "CA2007:Consider calling ConfigureAwait on the awaited task", Justification = "Shared MVVM layer for Avalonia and Blazor: continuations must resume on the caller's UI/renderer context, so ConfigureAwait(false) must not be used.", Scope = "namespaceanddescendants", Target = "~N:AdminAssistant")]
+
 [assembly: SuppressMessage("Style", "IDE0046:Convert to conditional expression", Justification = "Readability", Scope = "member", Target = "~M:AdminAssistant.UI.Modules.AccountsModule.BankAccountEditDialogViewModel.GetValidationMessageForField(System.String,FluentValidation.Results.ValidationResult)~System.String")]
 [assembly: SuppressMessage("Style", "IDE0046:Convert to conditional expression", Justification = "Readability", Scope = "member", Target = "~M:AdminAssistant.UI.Modules.AccountsModule.BankAccountEditDialogViewModel.GetValidationClassForField(System.String,FluentValidation.Results.ValidationResult)~System.String")]
 [assembly: SuppressMessage("Info Code Smell", "S1133:Deprecated code should be removed", Justification = "Known TODO", Scope = "member", Target = "~M:AdminAssistant.UI.ViewModelBase.OnInitializedAsync~System.Threading.Tasks.Task")]
