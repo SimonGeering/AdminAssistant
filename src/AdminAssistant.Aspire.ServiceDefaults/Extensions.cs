@@ -14,7 +14,7 @@ namespace Microsoft.Extensions.Hosting;
 // Adds common Aspire services: service discovery, resilience, health checks, and OpenTelemetry.
 // This project should be referenced by each service project in your solution.
 // To learn more about using this project, see https://aka.ms/dotnet/aspire/service-defaults
-public static class Extensions
+public static class ServiceDefaultsExtensions
 {
     private const string HealthEndpointPath = "/health";
     private const string AlivenessEndpointPath = "/alive";
@@ -65,16 +65,19 @@ public static class Extensions
                     .AddAspNetCoreInstrumentation(options =>
                         // Exclude health check requests from tracing
                         options.Filter = context =>
-                            !context.Request.Path.StartsWithSegments(HealthEndpointPath)
-                            && !context.Request.Path.StartsWithSegments(AlivenessEndpointPath)
+                            !context.Request.Path.StartsWithSegments(HealthEndpointPath, StringComparison.OrdinalIgnoreCase)
+                            && !context.Request.Path.StartsWithSegments(AlivenessEndpointPath, StringComparison.OrdinalIgnoreCase)
                     )
-                    // Uncomment the following line to enable gRPC instrumentation (requires the OpenTelemetry.Instrumentation.GrpcNetClient package)
-                    .AddGrpcClientInstrumentation()
+                    // To enable gRPC instrumentation, add .AddGrpcClientInstrumentation() here (requires the OpenTelemetry.Instrumentation.GrpcNetClient package).
                     .AddHttpClientInstrumentation()
                     .AddEntityFrameworkCoreInstrumentation()
                     .AddNpgsql()
-                    .AddSqlClientInstrumentation()
-                    .AddConsoleExporter();
+                    .AddSqlClientInstrumentation();
+
+#if DEBUG
+                // Console trace output is for local debugging only.
+                tracing.AddConsoleExporter();
+#endif
             });
 
         builder.AddOpenTelemetryExporters();
