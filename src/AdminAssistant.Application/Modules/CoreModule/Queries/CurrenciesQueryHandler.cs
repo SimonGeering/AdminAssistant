@@ -11,7 +11,7 @@ internal sealed class CurrenciesQueryHandler(ICurrencyRepository currencyReposit
     {
         var result = await currencyRepository.GetListAsync(cancellationToken).ConfigureAwait(false);
 
-        Trace.Assert(result.Count > 0, "Currency list was not populated.");
+        Debug.Assert(result.Count > 0);
 
         return Result<IEnumerable<Currency>>.Success(result);
     }
