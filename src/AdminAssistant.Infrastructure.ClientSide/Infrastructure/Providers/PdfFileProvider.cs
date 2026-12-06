@@ -1,4 +1,5 @@
 #pragma warning disable S125 // Sections of code should not be commented out
+#pragma warning disable S2094 // Classes should not be empty - WIP: PDF text extraction (PdfSharpExtensions) not yet implemented.
 
 namespace AdminAssistant.Infrastructure.Providers;
 
@@ -74,4 +75,5 @@ public static class PdfSharpExtensions
     //     }
     // }
 }
+#pragma warning restore S2094
 #pragma warning restore S125 // Sections of code should not be commented out

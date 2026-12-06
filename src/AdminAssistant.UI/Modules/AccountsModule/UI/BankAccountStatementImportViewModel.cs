@@ -54,9 +54,12 @@ public sealed class BankAccountStatementImportDesignerViewModel
     public long FileSize { get; } = 256000;
     public string EmbeddedFileContentSrc { get; } = $"data:application/pdf;base64,JVBERi0xLjQKJcfs..."; // Truncated for brevity
 
+#pragma warning disable IDE0022 // Use expression body for method - WIP: designer import placeholder, revisit when statement import is implemented.
+    // TODO: Revisit designer ImportStatementAsync placeholder once statement import is implemented.
     public Task ImportStatementAsync(string contentType, string fileName, long fileSize, byte[] fileContent)
     {
         // No-op for designer
         return Task.CompletedTask;
     }
+#pragma warning restore IDE0022
 }

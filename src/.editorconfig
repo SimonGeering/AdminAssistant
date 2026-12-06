@@ -411,5 +411,3 @@ dotnet_diagnostic.IDE0290.severity = warning
 dotnet_diagnostic.S1125.severity = none
 # Allow TODO comments
 dotnet_diagnostic.S1135.severity = none
-# Allow ToLowerInvariant for route generation
-dotnet_diagnostic.S1643.severity = none

@@ -6,6 +6,7 @@
 using System.Diagnostics.CodeAnalysis;
 
 [assembly: SuppressMessage("Style", "IDE0290:Use primary constructor", Justification = "Abstract base class keeps a protected constructor (minimum scope); a primary constructor would be public.", Scope = "type", Target = "~T:AdminAssistant.Primitives.UI.ServiceBase")]
+[assembly: SuppressMessage("Globalization", "CA1308:Normalize strings to uppercase", Justification = "URL routes are lower-case by convention; this isn't a security normalisation.", Scope = "member", Target = "~P:AdminAssistant.Shared.UI.ModuleSelectionItem.Route")]
 
 [assembly: SuppressMessage("Reliability", "CA2007:Consider calling ConfigureAwait on the awaited task", Justification = "Shared MVVM layer for Avalonia and Blazor: continuations must resume on the caller's UI/renderer context, so ConfigureAwait(false) must not be used.", Scope = "namespaceanddescendants", Target = "~N:AdminAssistant.Modules.AccountsModule.UI")]
 
