@@ -1,6 +1,8 @@
 # Shell – app frame
 
-Sketch: `shell.excalidraw.svg`. This spec is authoritative; the sketch shows intent only.
+![Shell sketch](shell.excalidraw.svg)
+
+This spec is authoritative; the sketch shows intent only.
 
 ## Purpose
 
