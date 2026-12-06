@@ -358,12 +358,12 @@
       },
       "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore": {
         "type": "Transitive",
-        "resolved": "11.0.0-rc.3.26522.148",
-        "contentHash": "oENGuuaDbHXrr65fSIOXysg/50yZUDibsOXiUcQQQRZy3OFI+2sAaWvvAEEezZc09XVy1vlldTrshBNzosoNiw==",
+        "resolved": "11.0.0",
+        "contentHash": "xzoZ6rFipQjbw3d0mdN2LImU8wyAHlCo9sdC1ha5+Cm5ATaW5+r8eQSrZQqZYbomffzY3c1mmuLIcRf/CiUtrA==",
         "dependencies": {
-          "Microsoft.EntityFrameworkCore.Relational": "11.0.0-rc.3.26522.148",
-          "Microsoft.Extensions.Diagnostics.HealthChecks": "11.0.0-rc.3.26522.148",
-          "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions": "11.0.0-rc.3.26522.148"
+          "Microsoft.EntityFrameworkCore.Relational": "11.0.0",
+          "Microsoft.Extensions.Diagnostics.HealthChecks": "11.0.0",
+          "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions": "11.0.0"
         }
       },
       "Microsoft.Extensions.Features": {
@@ -550,14 +550,6 @@
         "type": "Transitive",
         "resolved": "11.0.0",
         "contentHash": "ozQ8GJcEAiW6XSKz2RUpdJDvM4l380BdHx/MRB7QJHL2cTH/0js7f/cisCaYMrZvVUj4/HIW80UjXxI+ikQQzQ=="
-      },
-      "Npgsql.DependencyInjection": {
-        "type": "Transitive",
-        "resolved": "10.0.3",
-        "contentHash": "L0595kRX2NS5QWu/XGhQPmdhRLv3KhFGhnwpy8pEKZh4qlkom6wek1GW+eMBiPzoqFWlxHp3nc5myIKlX8VvYA==",
-        "dependencies": {
-          "Npgsql": "10.0.3"
-        }
       },
       "ObjectCloner": {
         "type": "Transitive",
@@ -800,7 +792,7 @@
           "Ardalis.GuardClauses": "[5.0.0, )",
           "Ardalis.Result": "[10.1.0, )",
           "Ardalis.Specification.EntityFrameworkCore": "[9.3.1, )",
-          "Aspire.Npgsql.EntityFrameworkCore.PostgreSQL": "[17.0.0-preview.1.26567.5, )",
+          "Aspire.Npgsql.EntityFrameworkCore.PostgreSQL": "[17.0.1, )",
           "Mediator.Abstractions": "[3.0.2, )",
           "Microsoft.EntityFrameworkCore.Relational": "[11.0.0, )",
           "Microsoft.Extensions.Hosting": "[11.0.0, )",
@@ -867,19 +859,18 @@
       },
       "Aspire.Npgsql.EntityFrameworkCore.PostgreSQL": {
         "type": "CentralTransitive",
-        "requested": "[17.0.0-preview.1.26567.5, )",
-        "resolved": "17.0.0-preview.1.26567.5",
-        "contentHash": "Mq4q7EgI+V63fn7XiQ+NJXnr3S4MaZ1OGRJA2widkRGK084yniYUtX/53oytYDVOqzrEr4rzxuyla9aTSMVUaA==",
+        "requested": "[17.0.1, )",
+        "resolved": "17.0.1",
+        "contentHash": "mCQ7yJaTZpfRozZwVoA4TyWWujpnHWPYltx9V2sTHHWCClRUcYbMKq0kfjOvwZ0pQOdVAvwLcm4IopSTHjzz5w==",
         "dependencies": {
           "Microsoft.Extensions.Caching.Memory": "11.0.0",
           "Microsoft.Extensions.Configuration.Binder": "11.0.0",
           "Microsoft.Extensions.Configuration.EnvironmentVariables": "11.0.0",
           "Microsoft.Extensions.Diagnostics.HealthChecks": "11.0.0",
-          "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore": "11.0.0-rc.3.26522.148",
+          "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore": "11.0.0",
           "Microsoft.Extensions.Logging": "11.0.0",
-          "Npgsql.DependencyInjection": "10.0.3",
-          "Npgsql.EntityFrameworkCore.PostgreSQL": "11.0.0-rc.3",
-          "Npgsql.OpenTelemetry": "10.0.3",
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "11.0.0",
+          "Npgsql.OpenTelemetry": "11.0.0",
           "OpenTelemetry.Extensions.Hosting": "1.18.0"
         }
       },
