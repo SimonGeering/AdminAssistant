@@ -40,11 +40,11 @@ public sealed class BankAccountTypeController_BankAccountTypeGet_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<BankAccountTypeResponseDto>>();
 
         result.Value.ShouldNotBeNull();
-        var value = ((IEnumerable<BankAccountTypeResponseDto>)result.Value!).ToArray();
+        var value = ((IEnumerable<BankAccountTypeResponseDto>)result.Value).ToArray();
         value.Length.ShouldBe(bankAccountTypes.Count);
 
         var expected = bankAccountTypes.ToArray();

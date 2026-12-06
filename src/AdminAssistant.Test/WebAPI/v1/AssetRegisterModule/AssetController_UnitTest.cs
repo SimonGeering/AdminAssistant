@@ -41,7 +41,7 @@ public sealed class AssetController_GetAssets
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<AssetResponseDto>>();
 
         //var value = ((IEnumerable<CurrencyResponseDto>)result.Value).ToArray();

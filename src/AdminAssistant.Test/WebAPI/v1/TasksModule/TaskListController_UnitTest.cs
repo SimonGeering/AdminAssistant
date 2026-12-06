@@ -40,7 +40,7 @@ public sealed class GetTaskLists
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<TaskListResponseDto>>();
 
         #pragma warning disable S125 // Sections of code should not be commented out

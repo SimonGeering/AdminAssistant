@@ -40,7 +40,7 @@ public sealed class DocumentController_UnitTest_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<DocumentResponseDto>>();
 
         #pragma warning disable S125 // Sections of code should not be commented out

@@ -40,7 +40,7 @@ public sealed class ReminderController_Get
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<ReminderResponseDto>>();
 
 #pragma warning disable S125 // Sections of code should not be commented out

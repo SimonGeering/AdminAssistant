@@ -48,11 +48,11 @@ public sealed class BankAccountController_Put_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldNotBeNull();
         result.Value.ShouldBeAssignableTo<BankAccountResponseDto>();
 
-        var value = (BankAccountResponseDto)result.Value!;
+        var value = (BankAccountResponseDto)result.Value;
         value.BankAccountID.ShouldBe(bankAccount.BankAccountID.Value);
         value.BankAccountTypeID.ShouldBe(bankAccount.BankAccountTypeID.Value);
         value.CurrencyID.ShouldBe(bankAccount.CurrencyID.Value);
@@ -120,9 +120,9 @@ public sealed class BankAccountController_Put_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<UnprocessableEntityObjectResult>();
 
-        var result = (UnprocessableEntityObjectResult)response.Result!;
+        var result = (UnprocessableEntityObjectResult)response.Result;
         result.Value.ShouldNotBeNull();
-        var errors = (SerializableError)result.Value!;
+        var errors = (SerializableError)result.Value;
 
         foreach (var expectedErrorDetails in validationErrors)
         {
@@ -171,11 +171,11 @@ public sealed class BankAccountController_BankAccountPost_Should
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<CreatedAtRouteResult>();
 
-        var result = (CreatedAtRouteResult)response.Result!;
+        var result = (CreatedAtRouteResult)response.Result;
         result.Value.ShouldNotBeNull();
         result.Value.ShouldBeAssignableTo<BankAccountResponseDto>();
 
-        var value = (BankAccountResponseDto)result.Value!;
+        var value = (BankAccountResponseDto)result.Value;
         value.BankAccountID.ShouldBe(bankAccount.BankAccountID.Value);
         value.BankAccountTypeID.ShouldBe(bankAccount.BankAccountTypeID.Value);
         value.CurrencyID.ShouldBe(bankAccount.CurrencyID.Value);
@@ -217,7 +217,7 @@ public sealed class BankAccountController_BankAccountPost_Should
         response.Result.ShouldBeOfType<UnprocessableEntityObjectResult>();
         response.Value.ShouldBeNull();
 
-        var result = (UnprocessableEntityObjectResult)response.Result!;
+        var result = (UnprocessableEntityObjectResult)response.Result;
         var errors = (SerializableError)result.Value!;
 
         foreach (var expectedErrorDetails in validationErrors)
@@ -253,11 +253,11 @@ public sealed class BankAccountController_BankAccountGetById_Should
         response.Value.ShouldBeNull();
 
         response.Result.ShouldNotBeNull();
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<BankAccountResponseDto>();
 
         result.Value.ShouldNotBeNull();
-        var value = (BankAccountResponseDto)result.Value!;
+        var value = (BankAccountResponseDto)result.Value;
         value.BankAccountID.ShouldBe(bankAccount.BankAccountID.Value);
         value.AccountName.ShouldBe(bankAccount.AccountName);
     }
@@ -317,11 +317,11 @@ public class BankAccountController_BankAccountTransactionsGetByBankAccountID_Sho
         response.Value.ShouldBeNull();
 
         response.Result.ShouldNotBeNull();
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<BankAccountTransactionResponseDto>>();
 
         result.Value.ShouldNotBeNull();
-        var value = ((IEnumerable<BankAccountTransactionResponseDto>)result.Value!).ToArray();
+        var value = ((IEnumerable<BankAccountTransactionResponseDto>)result.Value).ToArray();
         value.Length.ShouldBe(bankAccountTransactionList.Count);
 
         var expected = bankAccountTransactionList.ToArray();

@@ -44,11 +44,11 @@ public sealed class BankAccountInfoController_BankAccountInfoGet_Should
         response.Value.ShouldBeNull();
 
         response.Result.ShouldNotBeNull();
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<BankAccountInfoResponseDto>>();
 
         result.Value.ShouldNotBeNull();
-        var value = ((IEnumerable<BankAccountInfoResponseDto>)result.Value!).ToArray();
+        var value = ((IEnumerable<BankAccountInfoResponseDto>)result.Value).ToArray();
         value.Length.ShouldBe(bankAccountInfoList.Count);
 
         var expected = bankAccountInfoList.ToArray();

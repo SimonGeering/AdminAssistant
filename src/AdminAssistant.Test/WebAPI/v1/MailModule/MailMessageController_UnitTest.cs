@@ -40,7 +40,7 @@ public sealed class MailMessageController_GetMailMessages
         response.Result.ShouldNotBeNull();
         response.Result.ShouldBeOfType<OkObjectResult>();
 
-        var result = (OkObjectResult)response.Result!;
+        var result = (OkObjectResult)response.Result;
         result.Value.ShouldBeAssignableTo<IEnumerable<MailMessageResponseDto>>();
 
         #pragma warning disable S125 // Sections of code should not be commented out
