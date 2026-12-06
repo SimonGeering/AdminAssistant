@@ -21,7 +21,10 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 - Never edit Directory.Build.*, Directory.Packages.props, global.json, nuget.config, packages.lock.json, CLAUDE.md, *.code-workspace, .config/, .aspire/, .idea/, .vscode/, .junie/, *.csproj, *.props, *.targets, *.slnx. Suggest the change instead.
 - Central package management: if a package is needed, say so; versions live only in Directory.Packages.props.
 - Licensing: never introduce a dependency that isn't MIT-compatible. Don't upgrade the mediator library; the version is pinned deliberately.
-- Don't hand-edit EF migrations or *.Designer.cs files.
+- Don't hand-edit EF migrations or *.Designer.cs files
+- Build warnings: fix the cause, or suppress in that project's GlobalSuppressions.cs as [assembly: SuppressMessage(...)] with a specific Scope/Target (type, member or namespace) and a Justification Never switch rules off in .editorconfig or NoWarn.
+- When mentioning a warning or error code, add a short plain-English label next to it, e.g. CA2007 (ConfigureAwait(false)), CA1812 (class never instantiated). Bare codes mean nothing to readers.
+- When proposing edits to files list the full path where the file name is ambiguous.
 
 ## Solution map (`src/`)
 
