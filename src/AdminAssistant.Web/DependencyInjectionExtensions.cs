@@ -3,7 +3,7 @@ using AdminAssistant.Web.Modules.AccountsModule.DashboardWidgets;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
-public static partial class DependencyInjectionExtensions
+internal static partial class DependencyInjectionExtensions
 {
     public static IServiceCollection AddAdminAssistantDynamicWebComponents(this IServiceCollection services)
     {

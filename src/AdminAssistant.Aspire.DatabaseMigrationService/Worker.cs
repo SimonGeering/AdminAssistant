@@ -12,7 +12,7 @@ using AdminAssistant.Infrastructure.EntityFramework.Model;
 
 namespace AdminAssistant.DatabaseMigrationService;
 
-public class Worker(
+internal sealed class Worker(
     IServiceProvider serviceProvider,
     IHostApplicationLifetime hostApplicationLifetime) : BackgroundService
 {

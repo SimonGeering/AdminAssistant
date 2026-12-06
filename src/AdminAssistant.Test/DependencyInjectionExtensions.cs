@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 // ReSharper disable once CheckNamespace
 namespace Microsoft.Extensions.DependencyInjection;
 
-public static class DependencyInjectionExtensions
+internal static class DependencyInjectionExtensions
 {
     public static void AddMockDbContext(this IServiceCollection services, Mock<IApplicationDbContext> mockDbContext)
         => services.AddTransient(_ => mockDbContext.Object);
