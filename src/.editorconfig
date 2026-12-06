@@ -387,6 +387,8 @@ dotnet_diagnostic.CA1062.severity = silent
 dotnet_diagnostic.CA1822.severity = none
 # CA1303: Do not pass literals as localized parameters
 dotnet_diagnostic.CA1303.severity = none
+# CA1805: Do not initialize unnecessarily - explicit defaults (empty strings, numbers, bools) are preferred where they aid readability.
+dotnet_diagnostic.CA1805.severity = none     
 csharp_style_namespace_declarations = block_scoped:silent
 csharp_style_prefer_method_group_conversion = true:silent
 csharp_style_prefer_top_level_statements = true:silent
@@ -411,7 +413,3 @@ dotnet_diagnostic.S1125.severity = none
 dotnet_diagnostic.S1135.severity = none
 # Allow ToLowerInvariant for route generation
 dotnet_diagnostic.S1643.severity = none
-
-[src/AdminAssistant.UI/**/*.cs]
-# UI layer uses culture-aware string comparisons intentionally, don't warn about Ordinal comparisons.
-dotnet_diagnostic.CA1309.severity = none

@@ -31,6 +31,7 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 - Minimum viable scope everywhere ("keep your privates private"): classes sealed unless designed for inheritance, every accessibility modifier as narrow as works (private > file > protected > internal > public). Don't use primary constructors on abstract base classes, because they make the constructor public; keep protected constructors and suppress IDE0290 (use primary constructor) per type.
 - Use the C# 14 field keyword instead of private backing fields for properties with custom accessors (IDE0032, use auto property). Keep any initializer on the property (} = string.Empty;).
 - One commit at a time: finish a logical change, give its commit message, and wait for Simon to commit before editing any file for the next change. Never put two commits' worth of changes into the same file at once (no "stage only this hunk"); if a follow-up touches a file that still has uncommitted changes, propose it as part of the current commit or hold it until that commit is done.
+- String comparisons: plumbing (change detection, keys, routes, IDs) uses Ordinal/OrdinalIgnoreCase; user-facing sorting and searching is culture-aware.
 
 ## Solution map (`src/`)
 
