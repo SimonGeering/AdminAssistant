@@ -85,4 +85,4 @@ app.MapControllers();
 
 app.MapDefaultEndpoints();
 
-await app.RunAsync();
+await app.RunAsync().ConfigureAwait(false);

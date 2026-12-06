@@ -24,7 +24,11 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 - Don't hand-edit EF migrations or *.Designer.cs files
 - Build warnings: fix the cause, or suppress in that project's GlobalSuppressions.cs as [assembly: SuppressMessage(...)] with a specific Scope/Target (type, member or namespace) and a Justification Never switch rules off in .editorconfig or NoWarn.
 - When mentioning a warning or error code, add a short plain-English label next to it, e.g. CA2007 (ConfigureAwait(false)), CA1812 (class never instantiated). Bare codes mean nothing to readers.
+- Commits: after each block of work, propose logical, small commits (one concern each). For each, list the files (paths relative to src/), give a ready-to-run `git add` +
+`git commit` command with a short imperative subject, a body explaining why, and the trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Simon builds, tests
+and runs them on the host.
 - When proposing edits to files list the full path where the file name is ambiguous.
+- The Grep tool is not be available in a session. To check a file's namespace, use Read with a small limit instead.
 
 ## Solution map (`src/`)
 

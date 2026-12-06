@@ -49,4 +49,4 @@ app.MapRazorComponents<AdminAssistant.Web.Shared.App>()
 
 app.MapDefaultEndpoints();
 
-await app.RunAsync();
+await app.RunAsync().ConfigureAwait(false);
