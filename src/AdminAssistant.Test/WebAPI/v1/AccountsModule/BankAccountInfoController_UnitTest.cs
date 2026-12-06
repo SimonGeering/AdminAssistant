@@ -25,7 +25,7 @@ public sealed class BankAccountInfoController_BankAccountInfoGet_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankAccountInfoQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<BankAccountInfo>>.Success(bankAccountInfoList)));
+                    .ReturnsAsync(Result<IEnumerable<BankAccountInfo>>.Success(bankAccountInfoList));
 
         var mockUserContextProvider = new Mock<IUserContextProvider>();
         mockUserContextProvider.Setup(x => x.GetCurrentUser())

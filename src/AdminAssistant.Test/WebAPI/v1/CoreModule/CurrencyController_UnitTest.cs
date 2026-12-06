@@ -24,7 +24,7 @@ public sealed class CurrencyController_Put_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyUpdateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.Success(currency)));
+                    .ReturnsAsync(Result<Currency>.Success(currency));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -62,7 +62,7 @@ public sealed class CurrencyController_Put_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyUpdateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.NotFound()));
+                    .ReturnsAsync(Result<Currency>.NotFound());
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -94,7 +94,7 @@ public sealed class CurrencyController_Put_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyUpdateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.Invalid(validationErrors)));
+                    .ReturnsAsync(Result<Currency>.Invalid(validationErrors));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -135,7 +135,7 @@ public sealed class CurrencyController_CurrencyPost_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyCreateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.Success(currency)));
+                    .ReturnsAsync(Result<Currency>.Success(currency));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -182,7 +182,7 @@ public sealed class CurrencyController_CurrencyPost_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyCreateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.Invalid(validationErrors)));
+                    .ReturnsAsync(Result<Currency>.Invalid(validationErrors));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -229,7 +229,7 @@ public sealed class CurrencyController_CurrencyGetById_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyByIDQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.Success(currency)));
+                    .ReturnsAsync(Result<Currency>.Success(currency));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -262,7 +262,7 @@ public sealed class CurrencyController_CurrencyGetById_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrencyByIDQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Currency>.NotFound()));
+                    .ReturnsAsync(Result<Currency>.NotFound());
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();
@@ -294,7 +294,7 @@ public sealed class CurrencyController_GetCurrency_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<CurrenciesQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<Currency>>.Success(currencies)));
+                    .ReturnsAsync(Result<IEnumerable<Currency>>.Success(currencies));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<CurrencyController>();

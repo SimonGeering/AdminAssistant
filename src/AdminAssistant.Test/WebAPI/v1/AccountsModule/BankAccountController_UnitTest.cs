@@ -21,7 +21,7 @@ public sealed class BankAccountController_Put_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankAccountUpdateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<BankAccount>.Success(bankAccount)));
+                    .ReturnsAsync(Result<BankAccount>.Success(bankAccount));
 
         var services = new ServiceCollection();
         services.AddMockServerSideLogging();
@@ -72,7 +72,7 @@ public sealed class BankAccountController_Put_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankAccountUpdateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<BankAccount>.NotFound()));
+                    .ReturnsAsync(Result<BankAccount>.NotFound());
 
         var services = new ServiceCollection();
         services.AddMocksOfExternalServerSideDependencies();
@@ -103,7 +103,7 @@ public sealed class BankAccountController_Put_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankAccountUpdateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<BankAccount>.Invalid(validationErrors)));
+                    .ReturnsAsync(Result<BankAccount>.Invalid(validationErrors));
 
         var services = new ServiceCollection();
         services.AddMocksOfExternalServerSideDependencies();
@@ -143,7 +143,7 @@ public sealed class BankAccountController_BankAccountPost_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankAccountCreateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<BankAccount>.Success(bankAccount)));
+                    .ReturnsAsync(Result<BankAccount>.Success(bankAccount));
 
         var services = new ServiceCollection();
         services.AddMockServerSideLogging();
@@ -200,7 +200,7 @@ public sealed class BankAccountController_BankAccountPost_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankAccountCreateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<BankAccount>.Invalid(validationErrors)));
+                    .ReturnsAsync(Result<BankAccount>.Invalid(validationErrors));
 
         var services = new ServiceCollection();
         services.AddMocksOfExternalServerSideDependencies();
@@ -239,7 +239,7 @@ public sealed class BankAccountController_BankAccountGetById_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankAccountByIDQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<BankAccount>.Success(bankAccount)));
+                    .ReturnsAsync(Result<BankAccount>.Success(bankAccount));
 
         var services = new ServiceCollection();
         services.AddMockServerSideLogging();
@@ -269,7 +269,7 @@ public sealed class BankAccountController_BankAccountGetById_Should
         // Arrange
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankAccountByIDQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<BankAccount>.NotFound()));
+                    .ReturnsAsync(Result<BankAccount>.NotFound());
 
         var services = new ServiceCollection();
         services.AddMocksOfExternalServerSideDependencies();
@@ -301,7 +301,7 @@ public class BankAccountController_BankAccountTransactionsGetByBankAccountID_Sho
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankAccountTransactionsByBankAccountIDQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<BankAccountTransaction>>.Success(bankAccountTransactionList)));
+                    .ReturnsAsync(Result<IEnumerable<BankAccountTransaction>>.Success(bankAccountTransactionList));
 
         var services = new ServiceCollection();
         services.AddMockServerSideLogging();
@@ -339,7 +339,7 @@ public class BankAccountController_BankAccountTransactionsGetByBankAccountID_Sho
         // Arrange
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankAccountTransactionsByBankAccountIDQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<BankAccountTransaction>>.NotFound()));
+                    .ReturnsAsync(Result<IEnumerable<BankAccountTransaction>>.NotFound());
 
         var services = new ServiceCollection();
         services.AddMocksOfExternalServerSideDependencies();

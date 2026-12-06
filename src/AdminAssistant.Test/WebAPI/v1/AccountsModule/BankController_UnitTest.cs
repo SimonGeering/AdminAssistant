@@ -24,7 +24,7 @@ public sealed class BankController_Put_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankUpdateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Bank>.Success(bank)));
+                    .ReturnsAsync(Result<Bank>.Success(bank));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<BankController>();
@@ -65,7 +65,7 @@ public sealed class BankController_Put_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankUpdateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Bank>.NotFound()));
+                    .ReturnsAsync(Result<Bank>.NotFound());
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<BankController>();
@@ -97,7 +97,7 @@ public sealed class BankController_Put_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankUpdateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Bank>.Invalid(validationErrors)));
+                    .ReturnsAsync(Result<Bank>.Invalid(validationErrors));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<BankController>();
@@ -138,7 +138,7 @@ public class BankController_BankPost_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankCreateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Bank>.Success(bank)));
+                    .ReturnsAsync(Result<Bank>.Success(bank));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<BankController>();
@@ -182,7 +182,7 @@ public class BankController_BankPost_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankCreateCommand>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Bank>.Invalid(validationErrors)));
+                    .ReturnsAsync(Result<Bank>.Invalid(validationErrors));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<BankController>();
@@ -223,7 +223,7 @@ public class BankController_BankGetById_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankByIDQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Bank>.Success(bank)));
+                    .ReturnsAsync(Result<Bank>.Success(bank));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<BankController>();
@@ -255,7 +255,7 @@ public class BankController_BankGetById_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankByIDQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<Bank>.NotFound()));
+                    .ReturnsAsync(Result<Bank>.NotFound());
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<BankController>();
@@ -287,7 +287,7 @@ public class BankController_BankGet_Should
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<BankQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<Bank>>.Success(banks)));
+                    .ReturnsAsync(Result<IEnumerable<Bank>>.Success(banks));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<BankController>();

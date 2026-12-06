@@ -27,7 +27,7 @@ public sealed class MailMessageController_GetMailMessages
 
         var mockMediator = new Mock<IMediator>();
         mockMediator.Setup(x => x.Send(It.IsAny<MailMessageQuery>(), It.IsAny<CancellationToken>()))
-                    .Returns(ValueTask.FromResult(Result<IEnumerable<MailMessage>>.Success(documents)));
+                    .ReturnsAsync(Result<IEnumerable<MailMessage>>.Success(documents));
 
         services.AddTransient(_ => mockMediator.Object);
         services.AddTransient<MailMessageController>();
