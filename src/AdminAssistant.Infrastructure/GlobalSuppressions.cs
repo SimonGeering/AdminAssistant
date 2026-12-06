@@ -15,6 +15,8 @@ using System.Diagnostics.CodeAnalysis;
 [assembly: SuppressMessage("Design", "CA1062:Validate arguments of public methods", Justification = "EF Migration Generated Code", Scope = "member", Target = "~M:AdminAssistant.Infra.DAL.EntityFramework.Migrations.Initial.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)")]
 [assembly: SuppressMessage("Design", "CA1062:Validate arguments of public methods", Justification = "EF Migration Generated Code", Scope = "member", Target = "~M:AdminAssistant.Infra.DAL.EntityFramework.Migrations.Initial.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)")]
 [assembly: SuppressMessage("Style", "IDE0019:Use pattern matching", Justification = "Readability", Scope = "member", Target = "~M:AdminAssistant.Framework.MediatR.LoggingBehaviour`2.Handle(`0,System.Threading.CancellationToken,MediatR.RequestHandlerDelegate{`1})~System.Threading.Tasks.Task{`1}")]
+[assembly: SuppressMessage("Style", "IDE0053:Use expression body for lambda expression", Justification = "EF Migration Generated Code - not hand-edited", Scope = "namespaceanddescendants", Target = "~N:AdminAssistant.Infrastructure.EntityFramework.Migrations.Postgres")]
+[assembly: SuppressMessage("Performance", "CA1861:Avoid constant arrays as arguments", Justification = "EF Migration Generated Code - not hand-edited; migrations run once", Scope = "namespaceanddescendants", Target = "~N:AdminAssistant.Infrastructure.EntityFramework.Migrations.Postgres")]
 
 
 
