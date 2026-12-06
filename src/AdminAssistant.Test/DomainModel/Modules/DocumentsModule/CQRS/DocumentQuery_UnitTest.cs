@@ -27,7 +27,7 @@ public sealed class DocumentQuery_Should
 
         var mockRepository = new Mock<IDocumentRepository>();
         mockRepository.Setup(x => x.GetListAsync(It.IsAny<CancellationToken>()))
-            .Returns(Task.FromResult(documentList));
+            .ReturnsAsync(documentList);
 
         services.AddTransient((sp) => mockRepository.Object);
 

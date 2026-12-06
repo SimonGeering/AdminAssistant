@@ -26,7 +26,7 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 - When mentioning a warning or error code, add a short plain-English label next to it, e.g. CA2007 (ConfigureAwait(false)), CA1812 (class never instantiated). Bare codes mean nothing to readers.
 - Commits: after each block of work, propose logical, small commits (one concern each). For each, list the files (paths relative to src/) and give the message as plain text for the VS Code commit box: short imperative subject, blank line, body explaining why, blank line, `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Simon stages, builds, tests and commits on the host.
 - When proposing edits to files list the full path where the file name is ambiguous or context of which project it is in helps understanding.
-- The Grep tool is not be available in a session. To check a file's namespace, use Read with a small limit instead.
+- No dedicated Grep or Glob tool in these sessions, but grep -rn through Bash works for read-only searches of /workspace.
 - Expression-bodied members: break the line before `=>` and indent the `=>` line one level, e.g. `public Foo()` then `    => Bar();` on the next line.
 - Minimum viable scope everywhere ("keep your privates private"): classes sealed unless designed for inheritance, every accessibility modifier as narrow as works (private > file > protected > internal > public). Don't use primary constructors on abstract base classes, because they make the constructor public; keep protected constructors and suppress IDE0290 (use primary constructor) per type.
 - Use the C# 14 field keyword instead of private backing fields for properties with custom accessors (IDE0032, use auto property). Keep any initializer on the property (} = string.Empty;).
@@ -61,6 +61,7 @@ Library source at the versions this project uses, mounted read-only at /referenc
 
 - /reference/MudBlazor – MudBlazor source; component docs and examples in src/MudBlazor.Docs.
 - /reference/Mediator – martinothamar/Mediator source (pinned version); DI registrations in src/Mediator.SourceGenerator/Implementation/resources/Mediator.sbn-cs, and pipeline behaviour registration in src/Mediator.SourceGenerator/Implementation/Models/PipelineBehaviorModel.cs.
+- /reference/MockQueryable – romantitov/MockQueryable source (v11.0.0); Moq extensions such as BuildMockDbSet in src/MockQueryable/MockQueryable.Moq/MoqExtensions.cs.
 
 ## Conventions
 

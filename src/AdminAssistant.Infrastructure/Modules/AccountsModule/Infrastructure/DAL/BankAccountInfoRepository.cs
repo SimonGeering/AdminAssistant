@@ -28,7 +28,7 @@ internal sealed class BankAccountInfoRepository(
         }).FirstOrDefaultAsync(x => x.BankAccountID.Value == id.Value, cancellationToken).ConfigureAwait(false);
 
     // TODO: Check this transform is being done in TSQL server side.
-    public async Task<List<BankAccountInfo>> GetListAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<BankAccountInfo>> GetListAsync(CancellationToken cancellationToken)
         => await DbContext.BankAccounts.Select(x => new BankAccountInfo
         {
             BankAccountID = new(x.BankAccountID),

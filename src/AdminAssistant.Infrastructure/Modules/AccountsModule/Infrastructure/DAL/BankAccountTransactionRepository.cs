@@ -20,7 +20,7 @@ internal sealed class BankAccountTransactionRepository(
         return data?.ToBankAccountTransaction();
     }
 
-    public async Task<List<BankAccountTransaction>> GetListAsync(int parentID, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<BankAccountTransaction>> GetListAsync(int parentID, CancellationToken cancellationToken)
     {
         var data = await DbContext.BankAccountTransactions.Where(x => x.BankAccountID == parentID).ToListAsync(cancellationToken).ConfigureAwait(false);
         return data.ToBankAccountTransactionList();

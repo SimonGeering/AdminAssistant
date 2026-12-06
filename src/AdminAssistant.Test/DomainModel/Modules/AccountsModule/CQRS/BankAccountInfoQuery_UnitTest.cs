@@ -27,7 +27,7 @@ public sealed class BankAccountInfoQuery_Should
 
         var mockRepository = new Mock<IBankAccountInfoRepository>();
         mockRepository.Setup(x => x.GetListAsync(It.IsAny<CancellationToken>()))
-            .Returns(Task.FromResult(bankAccountInfoList));
+            .ReturnsAsync(bankAccountInfoList);
 
         services.AddTransient((sp) => mockRepository.Object);
 

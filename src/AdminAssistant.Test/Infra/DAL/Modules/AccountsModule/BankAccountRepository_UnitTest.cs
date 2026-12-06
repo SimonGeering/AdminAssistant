@@ -26,7 +26,7 @@ public sealed class BankAccountRepository_UnitTest
 
         var mockDbContext = new Mock<IApplicationDbContext>();
         mockDbContext.Setup(x => x.BankAccounts)
-            .Returns(bankAccountList.ToBankAccountEntityList().BuildMockDbSet().Object);
+            .Returns(bankAccountList.ToBankAccountEntityList().ToList().BuildMockDbSet().Object);
 
         var services = new ServiceCollection();
         services.AddTransient(_ => new Mock<IDateTimeProvider>().Object);
@@ -56,7 +56,7 @@ public sealed class BankAccountRepository_UnitTest
 
         var mockDbContext = new Mock<IApplicationDbContext>();
         mockDbContext.Setup(x => x.BankAccounts)
-            .Returns(bankAccountList.ToBankAccountEntityList().BuildMockDbSet().Object);
+            .Returns(bankAccountList.ToBankAccountEntityList().ToList().BuildMockDbSet().Object);
 
         var services = new ServiceCollection();
         services.AddTransient(_ => new Mock<IDateTimeProvider>().Object);
@@ -83,7 +83,7 @@ public sealed class BankAccountRepository_UnitTest
                 Factory.BankAccount.WithTestData(20).Build()
             };
 
-        var mockBankAccounts = bankAccountList.ToBankAccountEntityList().BuildMockDbSet();
+        var mockBankAccounts = bankAccountList.ToBankAccountEntityList().ToList().BuildMockDbSet();
         mockBankAccounts.Setup(x => x.Add(It.IsAny<BankAccountEntity>()));
 
         var mockDbContext = new Mock<IApplicationDbContext>();

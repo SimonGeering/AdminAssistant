@@ -4,7 +4,7 @@ namespace AdminAssistant.Modules.ContactsModule;
 
 public static class ContactsModuleMapper
 {
-    public static List<Contact> ToContactList(this List<ContactEntity> entities)
+    public static IReadOnlyList<Contact> ToContactList(this IEnumerable<ContactEntity> entities)
         => entities.Select(ToContact).ToList();
 
     public static ContactEntity ToContactEntity(this Contact domainObject)
@@ -18,7 +18,7 @@ public static class ContactsModuleMapper
             DateOfBirth = domainObject.DateOfBirth
         };
 
-    public static List<ContactEntity> ToContactEntityList(this List<Contact> domainObjects)
+    public static IReadOnlyList<ContactEntity> ToContactEntityList(this IEnumerable<Contact> domainObjects)
         => domainObjects.Select(ToContactEntity).ToList();
 
     public static Contact ToContact(this ContactEntity entity)

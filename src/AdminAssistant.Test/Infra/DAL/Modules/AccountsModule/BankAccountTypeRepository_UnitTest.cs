@@ -22,7 +22,7 @@ public sealed class BankAccountTypeRepository_GetListAsync
                 Factory.BankAccountType.WithTestData(10).Build(),
                 Factory.BankAccountType.WithTestData(20).Build()
             };
-        var data = bankAccountTypeList.ToBankAccountTypeEntityList();
+        var data = bankAccountTypeList.ToBankAccountTypeEntityList().ToList();
 
         var mockDbContext = new Mock<IApplicationDbContext>();
         mockDbContext.Setup(x => x.BankAccountTypes)
@@ -58,7 +58,7 @@ public class BankAccountTypeRepository_GetAsync
 
         var mockDbContext = new Mock<IApplicationDbContext>();
         mockDbContext.Setup(x => x.BankAccountTypes)
-            .Returns(bankAccountTypeList.ToBankAccountTypeEntityList().BuildMockDbSet().Object);
+            .Returns(bankAccountTypeList.ToBankAccountTypeEntityList().ToList().BuildMockDbSet().Object);
 
         var services = new ServiceCollection();
         services.AddTransient(_ => new Mock<IDateTimeProvider>().Object);
