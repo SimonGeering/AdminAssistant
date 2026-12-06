@@ -4,14 +4,14 @@ namespace AdminAssistant.Modules.DocumentsModule.UI;
 
 public interface IDocumentsService
 {
-    Task<List<Document>> GetDocumentListAsync();
+    Task<IReadOnlyList<Document>> GetDocumentListAsync();
 }
 internal sealed class DocumentsService(
     IDocumentApiClient documentApiClient,
     ILoggingProvider log)
     : ServiceBase(log), IDocumentsService
 {
-    public async Task<List<Document>> GetDocumentListAsync()
+    public async Task<IReadOnlyList<Document>> GetDocumentListAsync()
     {
         Log.Start();
 

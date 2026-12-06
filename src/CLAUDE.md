@@ -12,7 +12,7 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 - Simon approves every edit, then builds, tests and commits on the host.
 - You are a targeted helper, not an autonomous agent. Typical jobs: CSS/styling for a named Blazor component, POCOs/records from JSON, mappers between two named types, small focused edits.
 - Read only the files I name. Ask before opening anything else. Don't explore or scan the repo.
-- Paths I give are relative to `src/` (mounted at `/workspace`). Use the built-in Read/Edit/Grep tools; the shell is mostly blocked.
+- Paths I give are relative to `src/` (mounted at `/workspace`). Use the built-in Read/Edit tools; for searches, read-only grep/ls via Bash with absolute paths.; the shell is mostly blocked.
 - If a tool call is denied, stop and tell me. Never try another route to the same file or action.
 - For anything beyond a trivial edit: give a short plan first and wait for my OK; then one file per step with a one-line "why".
 - No secrets, connection strings or credentials in code; configuration comes from Aspire/user-secrets.
@@ -32,6 +32,7 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 - Use the C# 14 field keyword instead of private backing fields for properties with custom accessors (IDE0032, use auto property). Keep any initializer on the property (} = string.Empty;).
 - One commit at a time: finish a logical change, give its commit message, and wait for Simon to commit before editing any file for the next change. Never put two commits' worth of changes into the same file at once (no "stage only this hunk"); if a follow-up touches a file that still has uncommitted changes, propose it as part of the current commit or hold it until that commit is done.
 - String comparisons: plumbing (change detection, keys, routes, IDs) uses Ordinal/OrdinalIgnoreCase; user-facing sorting and searching is culture-aware.
+- Braces: csharp_prefer_braces = when_multiline:warning (src/.editorconfig). A single-line if/foreach/while body leaves them out, as the existing code does; a body that spans lines must have them (IDE0011, add braces).
 
 ## Solution map (`src/`)
 

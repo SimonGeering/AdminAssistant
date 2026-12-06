@@ -289,10 +289,12 @@ internal sealed class BankAccountEditDialogViewModel : ViewModelBase, IBankAccou
             IsBusy = true;
 
             var bankAccountTypes = await _accountsService.LoadBankAccountTypesLookupDataAsync().ConfigureAwait(true);
-            bankAccountTypes.ForEach(item => BankAccountTypes.Add(item));
+            foreach (var item in bankAccountTypes)
+                BankAccountTypes.Add(item);
 
             var currencies = await _coreService.GetCurrencyListAsync().ConfigureAwait(true);
-            currencies.ForEach(item => Currencies.Add(item));
+            foreach (var item in currencies)
+                Currencies.Add(item);
 
             await base.OnLoadedAsync().ConfigureAwait(true);
         }

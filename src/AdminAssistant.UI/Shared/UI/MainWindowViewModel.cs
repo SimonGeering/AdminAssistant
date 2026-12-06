@@ -4,10 +4,10 @@ public interface IMainWindowViewModel : IViewModelBase
 {
     SidebarStateSettings Sidebar { get; }
 
-    List<ModeSelectionItem> Modes { get; }
+    IReadOnlyList<ModeSelectionItem> Modes { get; }
     ModeSelectionItem ActiveMode { get; }
 
-    List<ModuleSelectionItem> Modules { get; }
+    IReadOnlyList<ModuleSelectionItem> Modules { get; }
     ModuleSelectionItem ActiveModule { get; }
     string FooterText { get; }
 
@@ -70,9 +70,9 @@ internal sealed class MainWindowViewModel : ViewModelBase, IMainWindowViewModel
 
     public SidebarStateSettings Sidebar { get; private set; }
 
-    public List<ModeSelectionItem> Modes { get; private set; }
+    public IReadOnlyList<ModeSelectionItem> Modes { get; }
 
-    public List<ModuleSelectionItem> Modules { get; private set; }
+    public IReadOnlyList<ModuleSelectionItem> Modules { get; }
 
     public void OnSideBarControlButtonClick()
     {
@@ -80,14 +80,18 @@ internal sealed class MainWindowViewModel : ViewModelBase, IMainWindowViewModel
         {
             case ExpandedContractedStateToggle.Contracted:
                 Sidebar = _expandedSidebarState;
-                Modes.ForEach((module) => module.Label = module.Tag);
-                Modules.ForEach((module) => module.Label = module.Tag);
+                foreach (var mode in Modes)
+                    mode.Label = mode.Tag;
+                foreach (var module in Modules)
+                    module.Label = module.Tag;
                 break;
 
             case ExpandedContractedStateToggle.Expanded:
                 Sidebar = _contractedSidebarState;
-                Modes.ForEach((module) => module.Label = string.Empty);
-                Modules.ForEach((module) => module.Label = string.Empty);
+                foreach (var mode in Modes)
+                    mode.Label = string.Empty;
+                foreach (var module in Modules)
+                    module.Label = string.Empty;
                 break;
         }
         OnPropertyChanged(nameof(Sidebar));
@@ -102,7 +106,8 @@ internal sealed class MainWindowViewModel : ViewModelBase, IMainWindowViewModel
     public void OnSelectedModuleChanged(ModuleSelectionItem selectedModule)
     {
         ActiveModule = selectedModule;
-        Modules.ForEach(x => x.StyleClass = string.Empty);
+        foreach (var module in Modules)
+            module.StyleClass = string.Empty;
         ActiveModule.StyleClass = SelectedModuleStyle;
 
         _messenger.Send(new ModuleSelectionChangedMessage(ActiveModule));
