@@ -20,7 +20,7 @@ builder.Services.AddControllers(opts =>
     opts.ReturnHttpNotAcceptable = true; // Force client to only request media types based on the above limits.
 });
 builder.Services.AddResponseCompression(opts
-    => opts.MimeTypes = ResponseCompressionDefaults.MimeTypes.Concat(new[] { "application/octet-stream" }));
+    => opts.MimeTypes = ResponseCompressionDefaults.MimeTypes.Append("application/octet-stream"));
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
