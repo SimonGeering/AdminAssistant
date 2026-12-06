@@ -39,9 +39,6 @@ public class ServiceCollection_Should()
 
             try
             {
-                if (serviceDescriptor.ServiceType.FullName.Contains("MediatR", StringComparison.InvariantCulture)) //||
-                    continue;
-
                 var instance = scopedProvider.GetRequiredService(serviceDescriptor.ServiceType);
                 instance.ShouldNotBeNull();
                 instance.ShouldBeAssignableTo(serviceDescriptor.ServiceType);
@@ -49,13 +46,12 @@ public class ServiceCollection_Should()
             }
             catch (Exception ex)
             {
-                throw new Exception($"Unable to instantiate '{serviceDescriptor.ServiceType.FullName}'", ex);
+                throw new InvalidOperationException($"Unable to instantiate '{serviceDescriptor.ServiceType.FullName}'", ex);
             }
         }
 
         // Assert
-        var expectedInstanceCountLessExclusions = services.Count(x => x.ServiceType.FullName?.Contains("MediatR", StringComparison.InvariantCulture) == false);
-        result.Count.ShouldBe(expectedInstanceCountLessExclusions);
+        result.Count.ShouldBe(services.Count);
         await Task.CompletedTask;
     }
 
@@ -90,7 +86,9 @@ public class ServiceCollection_Should()
                     serviceDescriptor.ServiceType.FullName.Contains("ILogger", StringComparison.InvariantCulture) ||
                     serviceDescriptor.ServiceType.FullName.Contains("DefaultTypedHttpClientFactory", StringComparison.InvariantCulture) ||
                     serviceDescriptor.ServiceType.FullName.Contains("ITypedHttpClientFactory", StringComparison.InvariantCulture))
+                {
                     continue;
+                }
 
                 var instance = serviceProvider.GetRequiredService(serviceDescriptor.ServiceType);
                 instance.ShouldNotBeNull();
@@ -99,7 +97,7 @@ public class ServiceCollection_Should()
             }
             catch (Exception ex)
             {
-                throw new Exception($"Unable to instantiate '{serviceDescriptor.ServiceType.FullName}'", ex);
+                throw new InvalidOperationException($"Unable to instantiate '{serviceDescriptor.ServiceType.FullName}'", ex);
             }
         }
 
