@@ -77,7 +77,7 @@ internal sealed class BankAccountEditDialogViewModel : ViewModelBase, IBankAccou
         get => _bankAccount.AccountName;
         set
         {
-            if (_bankAccount.AccountName.Equals(value, StringComparison.InvariantCulture))
+            if (_bankAccount.AccountName.Equals(value, StringComparison.Ordinal))
                 return;
 
             // TODO: Switch to call base helper extension.
@@ -102,11 +102,10 @@ internal sealed class BankAccountEditDialogViewModel : ViewModelBase, IBankAccou
         }
     }
 
-    private int _bankId; // TODO: map to _bankAccount.BankID once the domain model has it
-    public int BankId
+    public int BankId // TODO: map to _bankAccount.BankID once the domain model has it
     {
-        get => _bankId;
-        set => SetProperty(ref _bankId, value);
+        get;
+        set => SetProperty(ref field, value);
     }
 
     public int BankAccountTypeId
@@ -187,30 +186,28 @@ internal sealed class BankAccountEditDialogViewModel : ViewModelBase, IBankAccou
 
     public BindingList<Currency> Currencies { get; } = [];
 
-    private string _headerText = string.Empty;
     public string HeaderText
     {
-        get => _headerText;
+        get;
         private set
         {
-            if (_headerText.Equals(value, StringComparison.InvariantCulture))
+            if (field.Equals(value, StringComparison.Ordinal))
                 return;
 
-            _headerText = value;
+            field = value;
             OnPropertyChanged();
         }
-    }
+    } = string.Empty;
 
-    private bool _showDialog;
     public bool ShowDialog
     {
-        get => _showDialog;
+        get;
         set
         {
-            if (_showDialog.Equals(value))
+            if (field.Equals(value))
                 return;
 
-            _showDialog = value;
+            field = value;
             OnPropertyChanged();
         }
     }

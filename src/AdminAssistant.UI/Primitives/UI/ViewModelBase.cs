@@ -22,14 +22,13 @@ internal abstract class ViewModelBase : ObservableObject, IViewModelBase
 
     protected ILoggingProvider Log { get; }
 
-    private bool _isBusy;
-    public virtual bool IsBusy
+    public bool IsBusy
     {
-        get => _isBusy;
+        get;
         protected set
         {
-            SetProperty(ref _isBusy, value);
-            OnIsBusyChanged(_isBusy);
+            if (SetProperty(ref field, value))
+                OnIsBusyChanged(value);
         }
     }
 

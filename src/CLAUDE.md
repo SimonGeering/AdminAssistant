@@ -29,6 +29,7 @@ Personal admin/paperwork assistant (MIT, github.com/SimonGeering/AdminAssistant)
 - The Grep tool is not be available in a session. To check a file's namespace, use Read with a small limit instead.
 - Expression-bodied members: break the line before `=>` and indent the `=>` line one level, e.g. `public Foo()` then `    => Bar();` on the next line.
 - Minimum viable scope everywhere ("keep your privates private"): classes sealed unless designed for inheritance, every accessibility modifier as narrow as works (private > file > protected > internal > public). Don't use primary constructors on abstract base classes, because they make the constructor public; keep protected constructors and suppress IDE0290 (use primary constructor) per type.
+- Use the C# 14 field keyword instead of private backing fields for properties with custom accessors (IDE0032, use auto property). Keep any initializer on the property (} = string.Empty;).
 
 ## Solution map (`src/`)
 
