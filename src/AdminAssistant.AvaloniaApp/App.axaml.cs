@@ -6,7 +6,7 @@ using AdminAssistant.AvaloniaApp.Views;
 
 namespace AdminAssistant.AvaloniaApp;
 
-public partial class App : Application
+internal sealed partial class App : Application
 {
     public override void Initialize()
         => AvaloniaXamlLoader.Load(this);

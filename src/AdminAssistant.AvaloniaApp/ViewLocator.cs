@@ -5,7 +5,7 @@ using AdminAssistant.AvaloniaApp.ViewModels;
 
 namespace AdminAssistant.AvaloniaApp;
 
-public class ViewLocator : IDataTemplate
+internal sealed class ViewLocator : IDataTemplate
 {
     public Control? Build(object? param)
     {
