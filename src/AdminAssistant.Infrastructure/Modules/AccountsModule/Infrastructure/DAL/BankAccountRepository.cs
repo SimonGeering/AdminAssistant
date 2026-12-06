@@ -37,7 +37,7 @@ internal sealed class BankAccountRepository(
         }
         else
         {
-            entity.Audit = await DbContext.AuditTrail.SingleAsync(x => x.AuditID == entity.AuditID, cancellationToken);
+            entity.Audit = await DbContext.AuditTrail.SingleAsync(x => x.AuditID == entity.AuditID, cancellationToken).ConfigureAwait(false);
             entity.Audit.UpdatedBy = UserContextProvider.GetCurrentUser().SignOn;
             entity.Audit.UpdatedOn = DateTimeProvider.UtcNow;
 
