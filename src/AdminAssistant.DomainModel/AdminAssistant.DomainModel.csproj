@@ -11,8 +11,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Ardalis.Extensions" />
-        <PackageReference Include="Ardalis.GuardClauses" />
         <PackageReference Include="Ardalis.Result" />
         <PackageReference Include="FluentValidation" />
         <PackageReference Include="SonarAnalyzer.CSharp">

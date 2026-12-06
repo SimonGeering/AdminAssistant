@@ -285,8 +285,6 @@
       "adminassistant.domainmodel": {
         "type": "Project",
         "dependencies": {
-          "Ardalis.Extensions": "[0.9.4, )",
-          "Ardalis.GuardClauses": "[5.0.0, )",
           "Ardalis.Result": "[10.1.0, )",
           "FluentValidation": "[12.2.0, )",
           "SimonGeering.Framework": "[1.0.0, )"
@@ -295,7 +293,6 @@
       "adminassistant.infrastructure.clientside": {
         "type": "Project",
         "dependencies": {
-          "Ardalis.GuardClauses": "[5.0.0, )",
           "QuestPDF": "[2026.9.2, )"
         }
       },
@@ -305,27 +302,11 @@
           "AdminAssistant.Api.Client": "[1.0.0, )",
           "AdminAssistant.DomainModel": "[1.0.0, )",
           "AdminAssistant.Infrastructure.ClientSide": "[1.0.0, )",
-          "Ardalis.GuardClauses": "[5.0.0, )",
           "CommunityToolkit.Mvvm": "[8.4.2, )"
         }
       },
       "simongeering.framework": {
         "type": "Project"
-      },
-      "Ardalis.Extensions": {
-        "type": "CentralTransitive",
-        "requested": "[0.9.4, )",
-        "resolved": "0.9.4",
-        "contentHash": "5JDKpMiEsxbz9N1yynsMFc2rBXDQ5iHLockW8lxahqlj9B5gxbENTAXBY2Jswp4vcGG+cNQxv81KrUqd4mXQSA==",
-        "dependencies": {
-          "Ardalis.GuardClauses": "3.2.0"
-        }
-      },
-      "Ardalis.GuardClauses": {
-        "type": "CentralTransitive",
-        "requested": "[5.0.0, )",
-        "resolved": "5.0.0",
-        "contentHash": "jVPRvLw0xIUFto2cMrKgRYADWIHbEEfzZHGiU/swwNgl1zo28Q1zfSa3VUC3C0s9DyhFDPSaF4dEDQRyTZUcyQ=="
       },
       "Ardalis.Result": {
         "type": "CentralTransitive",

@@ -7,9 +7,6 @@
     <!--Shared / Common-->
     <PackageVersion Include="Ardalis.Result" Version="10.1.0" />
     <PackageVersion Include="Ardalis.Result.FluentValidation" Version="10.1.0" />
-    <PackageVersion Include="Ardalis.Extensions" Version="0.9.4" />
-    <PackageVersion Include="Ardalis.GuardClauses" Version="5.0.0" />
-    <PackageVersion Include="Ardalis.Specification.EntityFrameworkCore" Version="9.3.1" />
     <PackageVersion Include="Aspire.Hosting.Docker" Version="17.0.1" />
     <PackageVersion Include="Aspire.Hosting.Keycloak" Version="17.0.1-preview.1.26602.2" />
     <PackageVersion Include="Aspire.Hosting.Kubernetes" Version="17.0.1" />

@@ -47,11 +47,6 @@
           "Swashbuckle.AspNetCore.SwaggerGen": "11.0.1"
         }
       },
-      "Ardalis.Specification": {
-        "type": "Transitive",
-        "resolved": "9.3.1",
-        "contentHash": "GWrE6BA0smWFLbN+XPU2l5rDF9Uzelfbb3w35jJ0CGIat+p1ChbtLcbkvYRMEculBHOAo12omwAAOm3VFWkoJQ=="
-      },
       "Microsoft.EntityFrameworkCore.Abstractions": {
         "type": "Transitive",
         "resolved": "11.0.0",
@@ -250,8 +245,6 @@
       "adminassistant.domainmodel": {
         "type": "Project",
         "dependencies": {
-          "Ardalis.Extensions": "[0.9.4, )",
-          "Ardalis.GuardClauses": "[5.0.0, )",
           "Ardalis.Result": "[10.1.0, )",
           "FluentValidation": "[12.2.0, )",
           "SimonGeering.Framework": "[1.0.0, )"
@@ -262,9 +255,8 @@
         "dependencies": {
           "AdminAssistant.DomainModel": "[1.0.0, )",
           "AdminAssistant.Infrastructure.ClientSide": "[1.0.0, )",
-          "Ardalis.GuardClauses": "[5.0.0, )",
+          "Ardalis.GuardClauses": "(, )",
           "Ardalis.Result": "[10.1.0, )",
-          "Ardalis.Specification.EntityFrameworkCore": "[9.3.1, )",
           "Aspire.Npgsql.EntityFrameworkCore.PostgreSQL": "[17.0.1, )",
           "Mediator.Abstractions": "[3.0.2, )",
           "Microsoft.EntityFrameworkCore.Relational": "[11.0.0, )",
@@ -275,27 +267,12 @@
       "adminassistant.infrastructure.clientside": {
         "type": "Project",
         "dependencies": {
-          "Ardalis.GuardClauses": "[5.0.0, )",
+          "Ardalis.GuardClauses": "(, )",
           "QuestPDF": "[2026.9.2, )"
         }
       },
       "simongeering.framework": {
         "type": "Project"
-      },
-      "Ardalis.Extensions": {
-        "type": "CentralTransitive",
-        "requested": "[0.9.4, )",
-        "resolved": "0.9.4",
-        "contentHash": "5JDKpMiEsxbz9N1yynsMFc2rBXDQ5iHLockW8lxahqlj9B5gxbENTAXBY2Jswp4vcGG+cNQxv81KrUqd4mXQSA==",
-        "dependencies": {
-          "Ardalis.GuardClauses": "3.2.0"
-        }
-      },
-      "Ardalis.GuardClauses": {
-        "type": "CentralTransitive",
-        "requested": "[5.0.0, )",
-        "resolved": "5.0.0",
-        "contentHash": "jVPRvLw0xIUFto2cMrKgRYADWIHbEEfzZHGiU/swwNgl1zo28Q1zfSa3VUC3C0s9DyhFDPSaF4dEDQRyTZUcyQ=="
       },
       "Ardalis.Result": {
         "type": "CentralTransitive",
@@ -311,17 +288,6 @@
         "dependencies": {
           "Ardalis.Result": "10.1.0",
           "FluentValidation": "11.9.2"
-        }
-      },
-      "Ardalis.Specification.EntityFrameworkCore": {
-        "type": "CentralTransitive",
-        "requested": "[9.3.1, )",
-        "resolved": "9.3.1",
-        "contentHash": "QbOo4E6HWdKXZ9QUrqcgiGN4EKtzt0kzGzqr2zc32q5QESzBrceJ3GX1ymWVdCCOzJO1+GPm+/a/5ovSkfrLoQ==",
-        "dependencies": {
-          "Ardalis.Specification": "9.3.1",
-          "Microsoft.EntityFrameworkCore": "9.0.8",
-          "Microsoft.EntityFrameworkCore.Relational": "9.0.8"
         }
       },
       "Aspire.Npgsql.EntityFrameworkCore.PostgreSQL": {

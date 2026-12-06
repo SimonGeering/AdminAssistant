@@ -2,7 +2,6 @@
 #pragma warning disable CA1707 // Identifiers should not contain underscores
 
 using AdminAssistant.Infrastructure.EntityFramework;
-using Ardalis.GuardClauses;
 using Microsoft.EntityFrameworkCore;
 
 namespace AdminAssistant.Test;
@@ -34,8 +33,9 @@ public class ServiceCollection_Should()
 
         foreach (var serviceDescriptor in services)
         {
-            Guard.Against.Null(serviceDescriptor.ServiceType);
-            Guard.Against.NullOrEmpty(serviceDescriptor.ServiceType.FullName);
+            serviceDescriptor.ShouldNotBeNull();
+            serviceDescriptor.ServiceType.ShouldNotBeNull();
+            serviceDescriptor.ServiceType.FullName.ShouldNotBeNullOrEmpty();
 
             try
             {
@@ -79,8 +79,9 @@ public class ServiceCollection_Should()
 
         foreach (var serviceDescriptor in services)
         {
-            Guard.Against.Null(serviceDescriptor.ServiceType);
-            Guard.Against.NullOrEmpty(serviceDescriptor.ServiceType.FullName);
+            serviceDescriptor.ShouldNotBeNull();
+            serviceDescriptor.ServiceType.ShouldNotBeNull();
+            serviceDescriptor.ServiceType.FullName.ShouldNotBeNullOrEmpty();
 
             try
             {

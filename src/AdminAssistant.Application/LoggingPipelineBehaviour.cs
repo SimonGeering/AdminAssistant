@@ -1,4 +1,3 @@
-using Ardalis.GuardClauses;
 using Microsoft.Extensions.Logging;
 
 namespace AdminAssistant.Application;
@@ -12,7 +11,8 @@ internal sealed class LoggingPipelineBehaviour<TRequest, TResponse>(ILoggingProv
 {
     public async ValueTask<TResponse> Handle(TRequest message, MessageHandlerDelegate<TRequest, TResponse> next, CancellationToken cancellationToken)
     {
-        Guard.Against.Null(message);
+        if (message is null)
+            throw new ArgumentNullException(nameof(message));
 
         //Request
         var requestName = typeof(TRequest).Name;
