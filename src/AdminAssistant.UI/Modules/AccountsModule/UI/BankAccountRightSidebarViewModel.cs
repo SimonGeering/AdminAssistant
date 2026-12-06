@@ -35,8 +35,4 @@ public sealed class BankAccountRightSidebarDesignerViewModel
     : DesignerViewModelBase, IBankAccountRightSidebarViewModel
 {
     public IRelayCommand AddBankAccount { get; } = new RelayCommand(() => { });
-
-    public void Dispose() { }
-
-    public Task InitializeAsync() => Task.CompletedTask;
 }
