@@ -1,11 +1,10 @@
 <Project>
   <ItemGroup>
-    <!-- Workaround for https://github.com/microsoft/aspire/issues/18153 -->
-    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
-    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
     <!--Shared / Common-->
     <PackageVersion Include="Ardalis.Result" Version="10.1.0" />
     <PackageVersion Include="Ardalis.Result.FluentValidation" Version="10.1.0" />
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
     <PackageVersion Include="Aspire.Hosting.Docker" Version="17.0.1" />
     <PackageVersion Include="Aspire.Hosting.Keycloak" Version="17.0.1-preview.1.26602.2" />
     <PackageVersion Include="Aspire.Hosting.Kubernetes" Version="17.0.1" />
