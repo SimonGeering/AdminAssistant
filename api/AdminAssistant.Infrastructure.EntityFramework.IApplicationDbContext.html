@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Interface IApplicationDbContext | Admin Assistant Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Interface IApplicationDbContext | Admin Assistant Documentation ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/SimonGeering/AdminAssistant/new/dev/apiSpec/new?filename=AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext.md&amp;value=---%0Auid%3A%20AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext">
+
+
+
+  <h1 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext" class="text-break">
+    <span dir="auto">Interface IApplicationDbContext</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L11"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="AdminAssistant.html">AdminAssistant</a>.<span class="xref">Infrastructure</span>.<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.html">EntityFramework</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>AdminAssistant.Infrastructure.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public interface IApplicationDbContext : IDisposable</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable.dispose">IDisposable.Dispose()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_AuditTrail_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.AuditTrail*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_AuditTrail" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.AuditTrail">
+    <span dir="auto">AuditTrail</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L14"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;AuditEntity&gt; AuditTrail { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Core.AuditEntity.html">AuditEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_BankAccounts_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.BankAccounts*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_BankAccounts" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.BankAccounts">
+    <span dir="auto">BankAccounts</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L27"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;BankAccountEntity&gt; BankAccounts { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Accounts.BankAccountEntity.html">BankAccountEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_BankAccountTransactions_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.BankAccountTransactions*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_BankAccountTransactions" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.BankAccountTransactions">
+    <span dir="auto">BankAccountTransactions</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L28"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;BankAccountTransactionEntity&gt; BankAccountTransactions { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Accounts.BankAccountTransactionEntity.html">BankAccountTransactionEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_BankAccountTypes_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.BankAccountTypes*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_BankAccountTypes" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.BankAccountTypes">
+    <span dir="auto">BankAccountTypes</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;BankAccountTypeEntity&gt; BankAccountTypes { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Accounts.BankAccountTypeEntity.html">BankAccountTypeEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Banks_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Banks*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Banks" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Banks">
+    <span dir="auto">Banks</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;BankEntity&gt; Banks { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Accounts.BankEntity.html">BankEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Company_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Company*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Company" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Company">
+    <span dir="auto">Company</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L15"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;CompanyEntity&gt; Company { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Core.CompanyEntity.html">CompanyEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Contacts_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Contacts*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Contacts" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Contacts">
+    <span dir="auto">Contacts</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;ContactEntity&gt; Contacts { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Contacts.ContactEntity.html">ContactEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Currencies_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Currencies*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Currencies" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Currencies">
+    <span dir="auto">Currencies</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L20"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;CurrencyEntity&gt; Currencies { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Core.CurrencyEntity.html">CurrencyEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Documents_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Documents*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Documents" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Documents">
+    <span dir="auto">Documents</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L35"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;DocumentEntity&gt; Documents { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Documents.DocumentEntity.html">DocumentEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Owners_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Owners*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Owners" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Owners">
+    <span dir="auto">Owners</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;OwnerEntity&gt; Owners { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Core.OwnerEntity.html">OwnerEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Permissions_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Permissions*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Permissions" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Permissions">
+    <span dir="auto">Permissions</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L22"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;PermissionEntity&gt; Permissions { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Core.PermissionEntity.html">PermissionEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_PersonalDetails_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.PersonalDetails*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_PersonalDetails" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.PersonalDetails">
+    <span dir="auto">PersonalDetails</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L16"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;PersonalDetailsEntity&gt; PersonalDetails { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Core.PersonalDetailsEntity.html">PersonalDetailsEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Settings_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Settings*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_Settings" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.Settings">
+    <span dir="auto">Settings</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;SettingEntity&gt; Settings { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Core.SettingEntity.html">SettingEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_UserProfiles_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.UserProfiles*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_UserProfiles" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.UserProfiles">
+    <span dir="auto">UserProfiles</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DbSet&lt;UserProfileEntity&gt; UserProfiles { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1">DbSet</a>&lt;<a class="xref" href="AdminAssistant.Infrastructure.EntityFramework.Model.Core.UserProfileEntity.html">UserProfileEntity</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_SaveChangesAsync_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.SaveChangesAsync*" data-overload></a>
+
+  <h3 id="AdminAssistant_Infrastructure_EntityFramework_IApplicationDbContext_SaveChangesAsync_System_Threading_CancellationToken_" data-uid="AdminAssistant.Infrastructure.EntityFramework.IApplicationDbContext.SaveChangesAsync(System.Threading.CancellationToken)">
+    <span dir="auto">SaveChangesAsync(CancellationToken)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">Task&lt;int&gt; SaveChangesAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.Infrastructure/Infrastructure/EntityFramework/ApplicationDbContext .cs/#L11" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

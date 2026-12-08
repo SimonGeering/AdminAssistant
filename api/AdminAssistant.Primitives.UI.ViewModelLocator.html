@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ViewModelLocator | Admin Assistant Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ViewModelLocator | Admin Assistant Documentation ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/SimonGeering/AdminAssistant/new/dev/apiSpec/new?filename=AdminAssistant_Primitives_UI_ViewModelLocator.md&amp;value=---%0Auid%3A%20AdminAssistant.Primitives.UI.ViewModelLocator%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="AdminAssistant.Primitives.UI.ViewModelLocator">
+
+
+
+  <h1 id="AdminAssistant_Primitives_UI_ViewModelLocator" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator" class="text-break">
+    <span dir="auto">Class ViewModelLocator</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="AdminAssistant.html">AdminAssistant</a>.<span class="xref">Primitives</span>.<a class="xref" href="AdminAssistant.Primitives.UI.html">UI</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>AdminAssistant.UI.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class ViewModelLocator</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ViewModelLocator</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator__ctor_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.#ctor*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator__ctor_System_IServiceProvider_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.#ctor(System.IServiceProvider)">
+    <span dir="auto">ViewModelLocator(IServiceProvider)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ViewModelLocator(IServiceProvider serviceProvider)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>serviceProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iserviceprovider">IServiceProvider</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_AccountsViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.AccountsViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_AccountsViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.AccountsViewModel">
+    <span dir="auto">AccountsViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IAccountsViewModel AccountsViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.AccountsModule.UI.IAccountsViewModel.html">IAccountsViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_AdminViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.AdminViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_AdminViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.AdminViewModel">
+    <span dir="auto">AdminViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L30"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IAdminViewModel AdminViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.AdminModule.UI.IAdminViewModel.html">IAdminViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_AssetRegisterViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.AssetRegisterViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_AssetRegisterViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.AssetRegisterViewModel">
+    <span dir="auto">AssetRegisterViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IAssetRegisterViewModel AssetRegisterViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.AssetRegisterModule.UI.IAssetRegisterViewModel.html">IAssetRegisterViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_BankAccountBalanceListViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.BankAccountBalanceListViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_BankAccountBalanceListViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.BankAccountBalanceListViewModel">
+    <span dir="auto">BankAccountBalanceListViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IBankAccountBalanceListViewModel BankAccountBalanceListViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.AccountsModule.UI.IBankAccountBalanceListViewModel.html">IBankAccountBalanceListViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_BankAccountEditDialogViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.BankAccountEditDialogViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_BankAccountEditDialogViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.BankAccountEditDialogViewModel">
+    <span dir="auto">BankAccountEditDialogViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IBankAccountEditDialogViewModel BankAccountEditDialogViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.AccountsModule.UI.IBankAccountEditDialogViewModel.html">IBankAccountEditDialogViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_BankAccountRightSidebarViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.BankAccountRightSidebarViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_BankAccountRightSidebarViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.BankAccountRightSidebarViewModel">
+    <span dir="auto">BankAccountRightSidebarViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IBankAccountRightSidebarViewModel BankAccountRightSidebarViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.AccountsModule.UI.IBankAccountRightSidebarViewModel.html">IBankAccountRightSidebarViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_BankAccountTransactionListViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.BankAccountTransactionListViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_BankAccountTransactionListViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.BankAccountTransactionListViewModel">
+    <span dir="auto">BankAccountTransactionListViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IBankAccountTransactionListViewModel BankAccountTransactionListViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.AccountsModule.UI.IBankAccountTransactionListViewModel.html">IBankAccountTransactionListViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_BillingViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.BillingViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_BillingViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.BillingViewModel">
+    <span dir="auto">BillingViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IBillingViewModel BillingViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.BillingModule.UI.IBillingViewModel.html">IBillingViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_BudgetViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.BudgetViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_BudgetViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.BudgetViewModel">
+    <span dir="auto">BudgetViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IBudgetViewModel BudgetViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.BudgetModule.UI.IBudgetViewModel.html">IBudgetViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_CalendarViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.CalendarViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_CalendarViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.CalendarViewModel">
+    <span dir="auto">CalendarViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ICalendarViewModel CalendarViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.CalendarModule.UI.ICalendarViewModel.html">ICalendarViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_ContactsViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.ContactsViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_ContactsViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.ContactsViewModel">
+    <span dir="auto">ContactsViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L45"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IContactsViewModel ContactsViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.ContactsModule.UI.IContactsViewModel.html">IContactsViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_DashboardViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.DashboardViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_DashboardViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.DashboardViewModel">
+    <span dir="auto">DashboardViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IDashboardViewModel DashboardViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.DashboardModule.UI.IDashboardViewModel.html">IDashboardViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_DocumentsViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.DocumentsViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_DocumentsViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.DocumentsViewModel">
+    <span dir="auto">DocumentsViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IDocumentsViewModel DocumentsViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.DocumentsModule.UI.IDocumentsViewModel.html">IDocumentsViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_MailViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.MailViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_MailViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.MailViewModel">
+    <span dir="auto">MailViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IMailViewModel MailViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.MailModule.UI.IMailViewModel.html">IMailViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_MainWindowViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.MainWindowViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_MainWindowViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.MainWindowViewModel">
+    <span dir="auto">MainWindowViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L63"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IMainWindowViewModel MainWindowViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Shared.UI.IMainWindowViewModel.html">IMainWindowViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_ReportsViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.ReportsViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_ReportsViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.ReportsViewModel">
+    <span dir="auto">ReportsViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L57"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReportsViewModel ReportsViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.ReportsModule.UI.IReportsViewModel.html">IReportsViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Primitives_UI_ViewModelLocator_TasksViewModel_" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.TasksViewModel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Primitives_UI_ViewModelLocator_TasksViewModel" data-uid="AdminAssistant.Primitives.UI.ViewModelLocator.TasksViewModel">
+    <span dir="auto">TasksViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L60"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ITasksViewModel TasksViewModel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AdminAssistant.Modules.TasksModule.UI.ITasksViewModel.html">ITasksViewModel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Primitives/UI/ViewModelLocator.cs/#L18" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

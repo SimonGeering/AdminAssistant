@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class BankAccountEditDialogDesignerViewModel | Admin Assistant Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class BankAccountEditDialogDesignerViewModel | Admin Assistant Documentation ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/SimonGeering/AdminAssistant/new/dev/apiSpec/new?filename=AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel.md&amp;value=---%0Auid%3A%20AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel">
+
+
+
+  <h1 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel" class="text-break">
+    <span dir="auto">Class BankAccountEditDialogDesignerViewModel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L368"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="AdminAssistant.html">AdminAssistant</a>.<span class="xref">Modules</span>.<a class="xref" href="AdminAssistant.Modules.AccountsModule.html">AccountsModule</a>.<a class="xref" href="AdminAssistant.Modules.AccountsModule.UI.html">UI</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>AdminAssistant.UI.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ExcludeFromCodeCoverage]
+public sealed class BankAccountEditDialogDesignerViewModel : DesignerViewModelBase, INotifyPropertyChanging, IBankAccountEditDialogViewModel, IViewModelBase, INotifyPropertyChanged, IRecipient&lt;EditBankAccountMessage&gt;</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.componentmodel.observableobject">ObservableObject</a></div>
+      <div><a class="xref" href="AdminAssistant.Primitives.UI.DesignerViewModelBase.html">DesignerViewModelBase</a></div>
+      <div><span class="xref">BankAccountEditDialogDesignerViewModel</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.inotifypropertychanging">INotifyPropertyChanging</a></div>
+      <div><a class="xref" href="AdminAssistant.Modules.AccountsModule.UI.IBankAccountEditDialogViewModel.html">IBankAccountEditDialogViewModel</a></div>
+      <div><a class="xref" href="AdminAssistant.Primitives.UI.IViewModelBase.html">IViewModelBase</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.inotifypropertychanged">INotifyPropertyChanged</a></div>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.messaging.irecipient-1">IRecipient</a>&lt;<a class="xref" href="AdminAssistant.Modules.AccountsModule.UI.EditBankAccountMessage.html">EditBankAccountMessage</a>&gt;</div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="AdminAssistant.Primitives.UI.DesignerViewModelBase.html#AdminAssistant_Primitives_UI_DesignerViewModelBase_IsDesignerDemo">DesignerViewModelBase.IsDesignerDemo</a>
+    </div>
+    <div>
+      <a class="xref" href="AdminAssistant.Primitives.UI.DesignerViewModelBase.html#AdminAssistant_Primitives_UI_DesignerViewModelBase_OnInitializedAsync">DesignerViewModelBase.OnInitializedAsync()</a>
+    </div>
+    <div>
+      <a class="xref" href="AdminAssistant.Primitives.UI.DesignerViewModelBase.html#AdminAssistant_Primitives_UI_DesignerViewModelBase_IsBusy">DesignerViewModelBase.IsBusy</a>
+    </div>
+    <div>
+      <a class="xref" href="AdminAssistant.Primitives.UI.DesignerViewModelBase.html#AdminAssistant_Primitives_UI_DesignerViewModelBase_Loaded">DesignerViewModelBase.Loaded</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.componentmodel.observableobject.propertychanged">ObservableObject.PropertyChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.componentmodel.observableobject.propertychanging">ObservableObject.PropertyChanging</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_AccountName_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.AccountName*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_AccountName" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.AccountName">
+    <span dir="auto">AccountName</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L376"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string AccountName { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_AccountNameValidationClass_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.AccountNameValidationClass*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_AccountNameValidationClass" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.AccountNameValidationClass">
+    <span dir="auto">AccountNameValidationClass</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L411"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string AccountNameValidationClass { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_AccountNameValidationMessage_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.AccountNameValidationMessage*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_AccountNameValidationMessage" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.AccountNameValidationMessage">
+    <span dir="auto">AccountNameValidationMessage</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L410"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string AccountNameValidationMessage { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_BankAccountId_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.BankAccountId*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_BankAccountId" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.BankAccountId">
+    <span dir="auto">BankAccountId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L372"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int BankAccountId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_BankAccountTypeId_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.BankAccountTypeId*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_BankAccountTypeId" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.BankAccountTypeId">
+    <span dir="auto">BankAccountTypeId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L374"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int BankAccountTypeId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_BankAccountTypes_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.BankAccountTypes*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_BankAccountTypes" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.BankAccountTypes">
+    <span dir="auto">BankAccountTypes</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L392"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BindingList&lt;BankAccountType&gt; BankAccountTypes { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.bindinglist-1">BindingList</a>&lt;<a class="xref" href="AdminAssistant.Modules.AccountsModule.BankAccountType.html">BankAccountType</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_BankId_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.BankId*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_BankId" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.BankId">
+    <span dir="auto">BankId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L373"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int BankId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_Banks_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.Banks*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_Banks" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.Banks">
+    <span dir="auto">Banks</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L385"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BindingList&lt;Bank&gt; Banks { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.bindinglist-1">BindingList</a>&lt;<a class="xref" href="AdminAssistant.Modules.AccountsModule.Bank.html">Bank</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_Cancel_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.Cancel*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_Cancel" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.Cancel">
+    <span dir="auto">Cancel</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L407"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IAsyncRelayCommand Cancel { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.iasyncrelaycommand">IAsyncRelayCommand</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_Currencies_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.Currencies*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_Currencies" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.Currencies">
+    <span dir="auto">Currencies</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L399"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BindingList&lt;Currency&gt; Currencies { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.bindinglist-1">BindingList</a>&lt;<a class="xref" href="AdminAssistant.Modules.CoreModule.Currency.html">Currency</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_CurrencyId_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.CurrencyId*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_CurrencyId" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.CurrencyId">
+    <span dir="auto">CurrencyId</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L375"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int CurrencyId { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_CurrentBalance_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.CurrentBalance*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_CurrentBalance" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.CurrentBalance">
+    <span dir="auto">CurrentBalance</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L379"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int CurrentBalance { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_HeaderText_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.HeaderText*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_HeaderText" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.HeaderText">
+    <span dir="auto">HeaderText</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L382"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string HeaderText { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_IsBudgeted_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.IsBudgeted*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_IsBudgeted" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.IsBudgeted">
+    <span dir="auto">IsBudgeted</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L377"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsBudgeted { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_OpenedOn_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.OpenedOn*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_OpenedOn" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.OpenedOn">
+    <span dir="auto">OpenedOn</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L380"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTime OpenedOn { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_OpeningBalance_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.OpeningBalance*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_OpeningBalance" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.OpeningBalance">
+    <span dir="auto">OpeningBalance</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L378"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int OpeningBalance { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_Save_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.Save*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_Save" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.Save">
+    <span dir="auto">Save</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L406"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IAsyncRelayCommand Save { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/communitytoolkit.mvvm.input.iasyncrelaycommand">IAsyncRelayCommand</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_ShowDialog_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.ShowDialog*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_ShowDialog" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.ShowDialog">
+    <span dir="auto">ShowDialog</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L383"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ShowDialog { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_OnAccountNameChanged_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.OnAccountNameChanged*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_OnAccountNameChanged_System_String_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.OnAccountNameChanged(System.String)">
+    <span dir="auto">OnAccountNameChanged(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L409"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnAccountNameChanged(string accountName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>accountName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_OnBankAccountTypeChanged_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.OnBankAccountTypeChanged*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_OnBankAccountTypeChanged" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.OnBankAccountTypeChanged">
+    <span dir="auto">OnBankAccountTypeChanged()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L413"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnBankAccountTypeChanged()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_OnCurrencyChanged_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.OnCurrencyChanged*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_OnCurrencyChanged" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.OnCurrencyChanged">
+    <span dir="auto">OnCurrencyChanged()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L414"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnCurrencyChanged()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_Receive_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.Receive*" data-overload></a>
+
+  <h3 id="AdminAssistant_Modules_AccountsModule_UI_BankAccountEditDialogDesignerViewModel_Receive_AdminAssistant_Modules_AccountsModule_UI_EditBankAccountMessage_" data-uid="AdminAssistant.Modules.AccountsModule.UI.BankAccountEditDialogDesignerViewModel.Receive(AdminAssistant.Modules.AccountsModule.UI.EditBankAccountMessage)">
+    <span dir="auto">Receive(EditBankAccountMessage)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L416"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Receives a given <a class="xref" href="AdminAssistant.Modules.AccountsModule.UI.EditBankAccountMessage.html">EditBankAccountMessage</a> message instance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Receive(EditBankAccountMessage message)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>message</code> <a class="xref" href="AdminAssistant.Modules.AccountsModule.UI.EditBankAccountMessage.html">EditBankAccountMessage</a></dt>
+    <dd><p>The message being received.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/SimonGeering/AdminAssistant/blob/dev/src/AdminAssistant.UI/Modules/AccountsModule/UI/BankAccountEditDialogViewModel.cs/#L368" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

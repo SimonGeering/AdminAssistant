@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Shell – app frame | Admin Assistant Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Shell – app frame | Admin Assistant Documentation ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/SimonGeering/AdminAssistant/blob/dev/ux/shell/shell.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="shell--app-frame">Shell – app frame</h1>
+
+<p><img src="shell.excalidraw.svg" alt="Shell sketch"></p>
+<p>This spec is authoritative; the sketch shows intent only.</p>
+<h2 id="purpose">Purpose</h2>
+<p>The frame around every screen: navigation, global tools, page header slot and a screen-owned side bar. Desktop only.</p>
+<h2 id="layout-regions">Layout regions</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Region</th>
+<th>MudBlazor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Nav drawer (left)</td>
+<td><code>MudDrawer</code> (Mini variant) + <code>MudNavMenu</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Global search</td>
+<td><code>MudTextField</code> with search adornment, in app bar</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Notifications</td>
+<td><code>MudIconButton</code> + <code>MudBadge</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Display settings</td>
+<td><code>MudMenu</code> on cog <code>MudIconButton</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Account</td>
+<td><code>MudMenu</code> / <code>MudPopover</code> on <code>MudAvatar</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Page header</td>
+<td>Shell slot, filled by each page</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Side bar (right)</td>
+<td><code>MudDrawer</code> (<code>Anchor.End</code>) + <code>MudExpansionPanels</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Content</td>
+<td><code>MudMainContent</code>, filled by each page</td>
+</tr>
+</tbody>
+</table>
+<h3 id="region-notes">Region notes</h3>
+<ol>
+<li>Nav drawer: flat list, no groups. Hamburger in the app bar toggles full ↔ mini. Mini shows icons only, each with a <code>MudTooltip</code> and <code>aria-label</code>.</li>
+<li>Global search: searches across all modules (server-side, Postgres fuzzy search or similar). Results appear in an overlay under the search box, grouped by module, separate from the current screen's grid (state D). Each module registers a search provider (queries its own schema) and a result handler with the shell, the same way modules register dashboard widgets. Opening a result navigates to the module's main screen by URL (e.g. <code>/accounts?account=…&amp;transaction=…</code>), and the module's handler acts on the parameters, so results work with back, bookmarks and new tabs. Keyboard: ↑↓ select, Enter open, Esc close.</li>
+<li>Notifications: unread count badge. Panel content TBD.</li>
+<li>Display settings: two <code>MudSwitch</code>es, dark mode and dense spacing. Per user.</li>
+<li>Account: Google/M365-style popout showing email, avatar and greeting, with &quot;Manage your account&quot; (Keycloak account console) and Sign out (OIDC sign-out).</li>
+<li>Page header: title, optional subtitle and page-level actions (right-aligned). No breadcrumbs for now.</li>
+<li>Side bar: content is owned by each screen, zero or more collapsible panels. Collapses to a strip via the arrow button.</li>
+<li>Content: built from <code>patterns/</code>.</li>
+</ol>
+<h2 id="nav-items-in-order">Nav items (in order)</h2>
+<p>Dashboard, Mail, Calendar, Contacts, Tasks, Notes, Accounts, Assets, Billing, Budget, Scheduled Payments, Documents, Grocery, Reports, Admin.</p>
+<h2 id="data-shown">Data shown</h2>
+<p>User display name, email and initials/avatar (from OIDC claims); notification unread count.</p>
+<h2 id="actions">Actions</h2>
+<p>Toggle drawer; navigate; search; open notifications; toggle dark mode / dense; manage account; sign out; collapse/expand side bar.</p>
+<h2 id="rules">Rules</h2>
+<ul>
+<li>Layouts must work in both normal and dense spacing; use MudBlazor <code>Dense</code> settings, not pixel sizes.</li>
+<li>Both light and dark themes; the sketch is drawn on white for readability only.</li>
+<li>Accessibility: every icon-only control gets an <code>aria-label</code> and tooltip.</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>Global search: result ranking across modules, and the maximum results shown per module.</li>
+<li>Notifications: what is listed and where it links to.</li>
+<li>Modules that may not apply to a personal-only version (originally home/work modes).</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/SimonGeering/AdminAssistant/blob/dev/ux/shell/shell.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class Mediator | Admin Assistant Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Mediator | Admin Assistant Documentation ">
+      
+      <meta name="description" content="Generated code for Mediator implementation. This type is also registered as a DI service. Can be used directly for high performance scenarios.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Mediator.Mediator">
+
+
+
+  <h1 id="Mediator_Mediator" data-uid="Mediator.Mediator" class="text-break">
+    <span dir="auto">Class Mediator</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Mediator.html">Mediator</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>AdminAssistant.Application.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Generated code for Mediator implementation.
+This type is also registered as a DI service.
+Can be used directly for high performance scenarios.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class Mediator : IMediator, ISender, IPublisher</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">Mediator</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><span class="xref">IMediator</span></div>
+      <div><span class="xref">ISender</span></div>
+      <div><span class="xref">IPublisher</span></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Mediator_Mediator__ctor_" data-uid="Mediator.Mediator.#ctor*" data-overload></a>
+
+  <h3 id="Mediator_Mediator__ctor_System_IServiceProvider_" data-uid="Mediator.Mediator.#ctor(System.IServiceProvider)">
+    <span dir="auto">Mediator(IServiceProvider)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Constructor for DI, should not be used by consumer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Mediator(IServiceProvider sp)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sp</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iserviceprovider">IServiceProvider</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Mediator_Mediator_NotificationPublisherName" data-uid="Mediator.Mediator.NotificationPublisherName">
+    <span dir="auto">NotificationPublisherName</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The name of the notification publisher service that was configured.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string NotificationPublisherName = &quot;ForeachAwaitPublisher&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Mediator_Mediator_ServiceLifetime" data-uid="Mediator.Mediator.ServiceLifetime">
+    <span dir="auto">ServiceLifetime</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The lifetime of Mediator-related service registrations in DI container.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const ServiceLifetime ServiceLifetime = Scoped</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.dependencyinjection.servicelifetime">ServiceLifetime</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Mediator_Mediator_TotalMessages" data-uid="Mediator.Mediator.TotalMessages">
+    <span dir="auto">TotalMessages</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The total number of Mediator messages that were discovered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const int TotalMessages = 24</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Mediator_Mediator_CreateStream_" data-uid="Mediator.Mediator.CreateStream*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_CreateStream_System_Object_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.CreateStream(System.Object,System.Threading.CancellationToken)">
+    <span dir="auto">CreateStream(object, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create stream.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if message is null.
+Throws <span class="xref">Mediator.InvalidMessageException</span> if message does not implement <span class="xref">Mediator.IStreamMessage</span>.
+Throws <span class="xref">Mediator.MissingMessageHandlerException</span> if no handler is registered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IAsyncEnumerable&lt;object?&gt; CreateStream(object message, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>message</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Incoming message</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.iasyncenumerable-1">IAsyncEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Async enumerable</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_CreateStream_" data-uid="Mediator.Mediator.CreateStream*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_CreateStream__1_Mediator_IStreamCommand___0__System_Threading_CancellationToken_" data-uid="Mediator.Mediator.CreateStream``1(Mediator.IStreamCommand{``0},System.Threading.CancellationToken)">
+    <span dir="auto">CreateStream&lt;TResponse&gt;(IStreamCommand&lt;TResponse&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create stream for command.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if message is null.
+Throws <span class="xref">Mediator.InvalidMessageException</span> if command does not implement <span class="xref">Mediator.IStreamCommand&lt;TResponse&gt;</span>.
+Throws <span class="xref">Mediator.MissingMessageHandlerException</span> if no handler is registered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IAsyncEnumerable&lt;TResponse&gt; CreateStream&lt;TResponse&gt;(IStreamCommand&lt;TResponse&gt; command, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>command</code> <span class="xref">IStreamCommand</span>&lt;TResponse&gt;</dt>
+    <dd><p>Incoming message</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.iasyncenumerable-1">IAsyncEnumerable</a>&lt;TResponse&gt;</dt>
+    <dd><p>Async enumerable</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TResponse</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_CreateStream_" data-uid="Mediator.Mediator.CreateStream*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_CreateStream__1_Mediator_IStreamQuery___0__System_Threading_CancellationToken_" data-uid="Mediator.Mediator.CreateStream``1(Mediator.IStreamQuery{``0},System.Threading.CancellationToken)">
+    <span dir="auto">CreateStream&lt;TResponse&gt;(IStreamQuery&lt;TResponse&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create stream for query.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if message is null.
+Throws <span class="xref">Mediator.InvalidMessageException</span> if query does not implement <span class="xref">Mediator.IStreamQuery&lt;TResponse&gt;</span>.
+Throws <span class="xref">Mediator.MissingMessageHandlerException</span> if no handler is registered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IAsyncEnumerable&lt;TResponse&gt; CreateStream&lt;TResponse&gt;(IStreamQuery&lt;TResponse&gt; query, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <span class="xref">IStreamQuery</span>&lt;TResponse&gt;</dt>
+    <dd><p>Incoming message</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.iasyncenumerable-1">IAsyncEnumerable</a>&lt;TResponse&gt;</dt>
+    <dd><p>Async enumerable</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TResponse</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_CreateStream_" data-uid="Mediator.Mediator.CreateStream*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_CreateStream__1_Mediator_IStreamRequest___0__System_Threading_CancellationToken_" data-uid="Mediator.Mediator.CreateStream``1(Mediator.IStreamRequest{``0},System.Threading.CancellationToken)">
+    <span dir="auto">CreateStream&lt;TResponse&gt;(IStreamRequest&lt;TResponse&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create stream for request.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if message is null.
+Throws <span class="xref">Mediator.InvalidMessageException</span> if request does not implement <span class="xref">Mediator.IStreamRequest&lt;TResponse&gt;</span>.
+Throws <span class="xref">Mediator.MissingMessageHandlerException</span> if no handler is registered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IAsyncEnumerable&lt;TResponse&gt; CreateStream&lt;TResponse&gt;(IStreamRequest&lt;TResponse&gt; request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <span class="xref">IStreamRequest</span>&lt;TResponse&gt;</dt>
+    <dd><p>Incoming message</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.iasyncenumerable-1">IAsyncEnumerable</a>&lt;TResponse&gt;</dt>
+    <dd><p>Async enumerable</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TResponse</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Publish_" data-uid="Mediator.Mediator.Publish*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Publish_System_Object_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Publish(System.Object,System.Threading.CancellationToken)">
+    <span dir="auto">Publish(object, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Publish notification.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if message is null.
+Throws <span class="xref">Mediator.InvalidMessageException</span> if notification does not implement <span class="xref">Mediator.INotification</span>.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.aggregateexception">AggregateException</a> if handlers throw exception(s).
+Drops messages</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask Publish(object notification, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>notification</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Incoming notification</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Publish_" data-uid="Mediator.Mediator.Publish*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Publish__1___0_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Publish``1(``0,System.Threading.CancellationToken)">
+    <span dir="auto">Publish&lt;TNotification&gt;(TNotification, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Publish notification.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if message is null.
+Throws <span class="xref">Mediator.InvalidMessageException</span> if notification does not implement <span class="xref">Mediator.INotification</span>.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.aggregateexception">AggregateException</a> if handlers throw exception(s).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask Publish&lt;TNotification&gt;(TNotification notification, CancellationToken cancellationToken = default) where TNotification : INotification</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>notification</code> <span class="xref">TNotification</span></dt>
+    <dd><p>Incoming notification</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TNotification</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_AccountsModule_Commands_BankAccountCreateCommand_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.AccountsModule.Commands.BankAccountCreateCommand,System.Threading.CancellationToken)">
+    <span dir="auto">Send(BankAccountCreateCommand, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.AccountsModule.Commands.BankAccountCreateCommand.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;BankAccount&gt;&gt; Send(BankAccountCreateCommand request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.AccountsModule.Commands.BankAccountCreateCommand.html">BankAccountCreateCommand</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="AdminAssistant.Modules.AccountsModule.BankAccount.html">BankAccount</a>&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_AccountsModule_Commands_BankAccountUpdateCommand_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.AccountsModule.Commands.BankAccountUpdateCommand,System.Threading.CancellationToken)">
+    <span dir="auto">Send(BankAccountUpdateCommand, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.AccountsModule.Commands.BankAccountUpdateCommand.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;BankAccount&gt;&gt; Send(BankAccountUpdateCommand request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.AccountsModule.Commands.BankAccountUpdateCommand.html">BankAccountUpdateCommand</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="AdminAssistant.Modules.AccountsModule.BankAccount.html">BankAccount</a>&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_AccountsModule_Commands_BankCreateCommand_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.AccountsModule.Commands.BankCreateCommand,System.Threading.CancellationToken)">
+    <span dir="auto">Send(BankCreateCommand, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.AccountsModule.Commands.BankCreateCommand.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;Bank&gt;&gt; Send(BankCreateCommand request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.AccountsModule.Commands.BankCreateCommand.html">BankCreateCommand</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="AdminAssistant.Modules.AccountsModule.Bank.html">Bank</a>&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_AccountsModule_Commands_BankUpdateCommand_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.AccountsModule.Commands.BankUpdateCommand,System.Threading.CancellationToken)">
+    <span dir="auto">Send(BankUpdateCommand, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.AccountsModule.Commands.BankUpdateCommand.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;Bank&gt;&gt; Send(BankUpdateCommand request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.AccountsModule.Commands.BankUpdateCommand.html">BankUpdateCommand</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="AdminAssistant.Modules.AccountsModule.Bank.html">Bank</a>&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_AccountsModule_Queries_BankAccountByIDQuery_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.AccountsModule.Queries.BankAccountByIDQuery,System.Threading.CancellationToken)">
+    <span dir="auto">Send(BankAccountByIDQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.AccountsModule.Queries.BankAccountByIDQuery.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;BankAccount&gt;&gt; Send(BankAccountByIDQuery request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.AccountsModule.Queries.BankAccountByIDQuery.html">BankAccountByIDQuery</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="AdminAssistant.Modules.AccountsModule.BankAccount.html">BankAccount</a>&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_AccountsModule_Queries_BankAccountInfoQuery_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.AccountsModule.Queries.BankAccountInfoQuery,System.Threading.CancellationToken)">
+    <span dir="auto">Send(BankAccountInfoQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.AccountsModule.Queries.BankAccountInfoQuery.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;IEnumerable&lt;BankAccountInfo&gt;&gt;&gt; Send(BankAccountInfoQuery request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.AccountsModule.Queries.BankAccountInfoQuery.html">BankAccountInfoQuery</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="AdminAssistant.Modules.AccountsModule.BankAccountInfo.html">BankAccountInfo</a>&gt;&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_AccountsModule_Queries_BankAccountTransactionsByBankAccountIDQuery_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.AccountsModule.Queries.BankAccountTransactionsByBankAccountIDQuery,System.Threading.CancellationToken)">
+    <span dir="auto">Send(BankAccountTransactionsByBankAccountIDQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.AccountsModule.Queries.BankAccountTransactionsByBankAccountIDQuery.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;IEnumerable&lt;BankAccountTransaction&gt;&gt;&gt; Send(BankAccountTransactionsByBankAccountIDQuery request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.AccountsModule.Queries.BankAccountTransactionsByBankAccountIDQuery.html">BankAccountTransactionsByBankAccountIDQuery</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="AdminAssistant.Modules.AccountsModule.BankAccountTransaction.html">BankAccountTransaction</a>&gt;&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_AccountsModule_Queries_BankAccountTypesQuery_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.AccountsModule.Queries.BankAccountTypesQuery,System.Threading.CancellationToken)">
+    <span dir="auto">Send(BankAccountTypesQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.AccountsModule.Queries.BankAccountTypesQuery.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;IEnumerable&lt;BankAccountType&gt;&gt;&gt; Send(BankAccountTypesQuery request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.AccountsModule.Queries.BankAccountTypesQuery.html">BankAccountTypesQuery</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="AdminAssistant.Modules.AccountsModule.BankAccountType.html">BankAccountType</a>&gt;&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_AccountsModule_Queries_BankByIDQuery_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.AccountsModule.Queries.BankByIDQuery,System.Threading.CancellationToken)">
+    <span dir="auto">Send(BankByIDQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.AccountsModule.Queries.BankByIDQuery.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;Bank&gt;&gt; Send(BankByIDQuery request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.AccountsModule.Queries.BankByIDQuery.html">BankByIDQuery</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="AdminAssistant.Modules.AccountsModule.Bank.html">Bank</a>&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_AccountsModule_Queries_BankQuery_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.AccountsModule.Queries.BankQuery,System.Threading.CancellationToken)">
+    <span dir="auto">Send(BankQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.AccountsModule.Queries.BankQuery.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;IEnumerable&lt;Bank&gt;&gt;&gt; Send(BankQuery request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.AccountsModule.Queries.BankQuery.html">BankQuery</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="AdminAssistant.Modules.AccountsModule.Bank.html">Bank</a>&gt;&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_ContactsModule_Commands_ContactCreateCommand_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.ContactsModule.Commands.ContactCreateCommand,System.Threading.CancellationToken)">
+    <span dir="auto">Send(ContactCreateCommand, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.ContactsModule.Commands.ContactCreateCommand.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;Contact&gt;&gt; Send(ContactCreateCommand request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.ContactsModule.Commands.ContactCreateCommand.html">ContactCreateCommand</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="AdminAssistant.Modules.ContactsModule.Contact.html">Contact</a>&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_ContactsModule_Commands_ContactUpdateCommand_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.ContactsModule.Commands.ContactUpdateCommand,System.Threading.CancellationToken)">
+    <span dir="auto">Send(ContactUpdateCommand, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.ContactsModule.Commands.ContactUpdateCommand.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;Contact&gt;&gt; Send(ContactUpdateCommand request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.ContactsModule.Commands.ContactUpdateCommand.html">ContactUpdateCommand</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="AdminAssistant.Modules.ContactsModule.Contact.html">Contact</a>&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_ContactsModule_Queries_ContactByIDQuery_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.ContactsModule.Queries.ContactByIDQuery,System.Threading.CancellationToken)">
+    <span dir="auto">Send(ContactByIDQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.ContactsModule.Queries.ContactByIDQuery.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;Contact&gt;&gt; Send(ContactByIDQuery request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.ContactsModule.Queries.ContactByIDQuery.html">ContactByIDQuery</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="AdminAssistant.Modules.ContactsModule.Contact.html">Contact</a>&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_ContactsModule_Queries_ContactQuery_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.ContactsModule.Queries.ContactQuery,System.Threading.CancellationToken)">
+    <span dir="auto">Send(ContactQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.ContactsModule.Queries.ContactQuery.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;IEnumerable&lt;Contact&gt;&gt;&gt; Send(ContactQuery request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.ContactsModule.Queries.ContactQuery.html">ContactQuery</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="AdminAssistant.Modules.ContactsModule.Contact.html">Contact</a>&gt;&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_CoreModule_Commands_CurrencyCreateCommand_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.CoreModule.Commands.CurrencyCreateCommand,System.Threading.CancellationToken)">
+    <span dir="auto">Send(CurrencyCreateCommand, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.CoreModule.Commands.CurrencyCreateCommand.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;Currency&gt;&gt; Send(CurrencyCreateCommand request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.CoreModule.Commands.CurrencyCreateCommand.html">CurrencyCreateCommand</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="AdminAssistant.Modules.CoreModule.Currency.html">Currency</a>&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_CoreModule_Commands_CurrencyUpdateCommand_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.CoreModule.Commands.CurrencyUpdateCommand,System.Threading.CancellationToken)">
+    <span dir="auto">Send(CurrencyUpdateCommand, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.CoreModule.Commands.CurrencyUpdateCommand.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;Currency&gt;&gt; Send(CurrencyUpdateCommand request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.CoreModule.Commands.CurrencyUpdateCommand.html">CurrencyUpdateCommand</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="AdminAssistant.Modules.CoreModule.Currency.html">Currency</a>&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_CoreModule_Queries_CurrenciesQuery_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.CoreModule.Queries.CurrenciesQuery,System.Threading.CancellationToken)">
+    <span dir="auto">Send(CurrenciesQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.CoreModule.Queries.CurrenciesQuery.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;IEnumerable&lt;Currency&gt;&gt;&gt; Send(CurrenciesQuery request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.CoreModule.Queries.CurrenciesQuery.html">CurrenciesQuery</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="AdminAssistant.Modules.CoreModule.Currency.html">Currency</a>&gt;&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_CoreModule_Queries_CurrencyByIDQuery_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.CoreModule.Queries.CurrencyByIDQuery,System.Threading.CancellationToken)">
+    <span dir="auto">Send(CurrencyByIDQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.CoreModule.Queries.CurrencyByIDQuery.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;Currency&gt;&gt; Send(CurrencyByIDQuery request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.CoreModule.Queries.CurrencyByIDQuery.html">CurrencyByIDQuery</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="AdminAssistant.Modules.CoreModule.Currency.html">Currency</a>&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_AdminAssistant_Modules_DocumentsModule_Queries_DocumentQuery_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(AdminAssistant.Modules.DocumentsModule.Queries.DocumentQuery,System.Threading.CancellationToken)">
+    <span dir="auto">Send(DocumentQuery, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send a request of type global::AdminAssistant.Modules.DocumentsModule.Queries.DocumentQuery.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if request is null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;Result&lt;IEnumerable&lt;Document&gt;&gt;&gt; Send(DocumentQuery request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="AdminAssistant.Modules.DocumentsModule.Queries.DocumentQuery.html">DocumentQuery</a></dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<span class="xref">Result</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="AdminAssistant.Modules.DocumentsModule.Document.html">Document</a>&gt;&gt;&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send_System_Object_System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send(System.Object,System.Threading.CancellationToken)">
+    <span dir="auto">Send(object, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send message.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if message is null.
+Throws <span class="xref">Mediator.InvalidMessageException</span> if message does not implement <span class="xref">Mediator.IMessage</span>.
+Throws <span class="xref">Mediator.MissingMessageHandlerException</span> if no handler is registered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;object?&gt; Send(object message, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>message</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>Incoming message</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send__1_Mediator_ICommand___0__System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send``1(Mediator.ICommand{``0},System.Threading.CancellationToken)">
+    <span dir="auto">Send&lt;TResponse&gt;(ICommand&lt;TResponse&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send command.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if message is null.
+Throws <span class="xref">Mediator.InvalidMessageException</span> if command does not implement <span class="xref">Mediator.ICommand&lt;TResponse&gt;</span>.
+Throws <span class="xref">Mediator.MissingMessageHandlerException</span> if no handler is registered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;TResponse&gt; Send&lt;TResponse&gt;(ICommand&lt;TResponse&gt; command, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>command</code> <span class="xref">ICommand</span>&lt;TResponse&gt;</dt>
+    <dd><p>Incoming command</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;TResponse&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TResponse</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send__1_Mediator_IQuery___0__System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send``1(Mediator.IQuery{``0},System.Threading.CancellationToken)">
+    <span dir="auto">Send&lt;TResponse&gt;(IQuery&lt;TResponse&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send query.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if message is null.
+Throws <span class="xref">Mediator.InvalidMessageException</span> if query does not implement <span class="xref">Mediator.IQuery&lt;TResponse&gt;</span>.
+Throws <span class="xref">Mediator.MissingMessageHandlerException</span> if no handler is registered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;TResponse&gt; Send&lt;TResponse&gt;(IQuery&lt;TResponse&gt; query, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>query</code> <span class="xref">IQuery</span>&lt;TResponse&gt;</dt>
+    <dd><p>Incoming query</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;TResponse&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TResponse</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Mediator_Mediator_Send_" data-uid="Mediator.Mediator.Send*" data-overload></a>
+
+  <h3 id="Mediator_Mediator_Send__1_Mediator_IRequest___0__System_Threading_CancellationToken_" data-uid="Mediator.Mediator.Send``1(Mediator.IRequest{``0},System.Threading.CancellationToken)">
+    <span dir="auto">Send&lt;TResponse&gt;(IRequest&lt;TResponse&gt;, CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Send request.
+Throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a> if message is null.
+Throws <span class="xref">Mediator.InvalidMessageException</span> if request does not implement <span class="xref">Mediator.IRequest&lt;TResponse&gt;</span>.
+Throws <span class="xref">Mediator.MissingMessageHandlerException</span> if no handler is registered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;TResponse&gt; Send&lt;TResponse&gt;(IRequest&lt;TResponse&gt; request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <span class="xref">IRequest</span>&lt;TResponse&gt;</dt>
+    <dd><p>Incoming request</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancellation token</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;TResponse&gt;</dt>
+    <dd><p>Awaitable task</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TResponse</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
