@@ -17,9 +17,10 @@
   "scripts": {
     "dev": "likec4 dev",
     "build": "likec4 build",
-    "test": "likec4 test"
+    "test": "likec4 test",
+    "publish": "likec4 build -o ../../docs/architecture --base ./ --use-hash-history"
   },
   "devDependencies": {
-    "likec4": "^1.60.0"
+    "likec4": "^1.61.1"
   }
 }
