@@ -1,0 +1,10 @@
+- name: Overview
+  href: ../../ux/README.md
+- name: Shell
+  href: ../../ux/shell/shell.md
+- name: Patterns
+  items:
+    - name: List page
+      href: ../../ux/patterns/list-page.md
+    - name: Edit dialog
+      href: ../../ux/patterns/edit-dialog.md

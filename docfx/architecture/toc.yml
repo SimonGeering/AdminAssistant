@@ -1,0 +1,6 @@
+- name: Overview
+  href: ../../models/architecture.md
+- name: Database Schema
+  href: ../../models/database/README.md
+- name: Decision Records
+  href: ../../models/adr/README.md

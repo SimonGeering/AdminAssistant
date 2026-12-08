@@ -1,0 +1,33 @@
+{
+    "metadata": [
+        {
+            "src": [
+                {
+                    "src": "../src",
+                    "files": ["**/*.csproj"],
+                    "exclude": [
+                        "**/*.Test.csproj",
+                        "**/*.IntegrationTests.csproj",
+                        "AdminAssistant.WPF/**",
+                        "AdminAssistant.Aspire.AppHost/**"
+                    ]
+                }
+            ],
+            "dest": "api"
+        }
+    ],
+    "build": {
+        "content": [
+            { "files": [ "api/**.yml" ] },
+            { "files": [ "index.md", "toc.yml", "ux/toc.yml", "architecture/toc.yml" ] },
+            { "src": "../models", "files": [ "architecture.md", "database/**.md", "adr/**.md" ], "dest": "architecture" },
+            { "src": "../ux", "files": [ "**.md" ], "dest": "ux" }
+        ],
+        "resource": [
+            { "src": "../ux", "files": [ "**.svg" ], "dest": "ux" }
+        ],
+        "output": "../docs",
+        "template": [ "default", "modern" ],
+        "globalMetadata": { "_appTitle": "Admin Assistant Documentation", "_enableSearch": true }
+    }
+}

@@ -378,3 +378,5 @@ MigrationBackup/
 models/likec4/dist/
 DevOps/check.ps1
 src/CLAUDE_Memories.md
+docfx/api/
+docs/

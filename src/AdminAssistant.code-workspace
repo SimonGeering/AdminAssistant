@@ -2,6 +2,7 @@
     "folders": [
         { "path": "../DevOps" },
         { "path": "../models" },
+        { "path": "../docfx" },
         { "path": "../ux" },
         { "path": "." }   // this is src/
     ],
@@ -92,8 +93,8 @@
         },
 
         "files.exclude": {
-            "**/docs/_site/": true,
-            "**/docs/.jekyll-cache/": true,
+            "**/docs/": true,
+            "api/": true,
             "**/bin/": true,
             "**/obj/": true,
             "**/.cr/": true,
