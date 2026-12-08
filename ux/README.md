@@ -21,6 +21,8 @@ Purpose · Layout regions · MudBlazor components per region · Data shown · Ac
 
 ## Index
 
-| Area  | Design                  | Status |
-|-------|-------------------------|--------|
-| Shell | [shell](shell/shell.md) | Draft  |
+| Area     | Design                                        | Status |
+|----------|-----------------------------------------------|--------|
+| Shell    | [shell](shell/shell.md)                       | Draft  |
+| Pattern  | [list page](patterns/list-page.md)            | Draft  |
+| Pattern  | [edit dialog](patterns/edit-dialog.md)        | Draft  |

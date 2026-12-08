@@ -24,7 +24,7 @@ The frame around every screen: navigation, global tools, page header slot and a 
 ### Region notes
 
 1. Nav drawer: flat list, no groups. Hamburger in the app bar toggles full ↔ mini. Mini shows icons only, each with a `MudTooltip` and `aria-label`.
-2. Global search: searches across modules. Behaviour TBD.
+2. Global search: searches across all modules (server-side, Postgres fuzzy search or similar). Results appear in an overlay under the search box, grouped by module, separate from the current screen's grid (state D). Each module registers a search provider (queries its own schema) and a result handler with the shell, the same way modules register dashboard widgets. Opening a result navigates to the module's main screen by URL (e.g. `/accounts?account=…&transaction=…`), and the module's handler acts on the parameters, so results work with back, bookmarks and new tabs. Keyboard: ↑↓ select, Enter open, Esc close.
 3. Notifications: unread count badge. Panel content TBD.
 4. Display settings: two `MudSwitch`es, dark mode and dense spacing. Per user.
 5. Account: Google/M365-style popout showing email, avatar and greeting, with "Manage your account" (Keycloak account console) and Sign out (OIDC sign-out).
@@ -52,6 +52,6 @@ Toggle drawer; navigate; search; open notifications; toggle dark mode / dense; m
 
 ## Open questions
 
-- Global search: scope and result presentation.
+- Global search: result ranking across modules, and the maximum results shown per module.
 - Notifications: what is listed and where it links to.
 - Modules that may not apply to a personal-only version (originally home/work modes).
